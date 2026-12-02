@@ -63,7 +63,8 @@ export const NIVEIS = [
     velocidade: 1,                  // multiplicador da velocidade dos inimigos
     vidaInimigos: 1,                // multiplicador da vida dos inimigos
     // Cenário: frames de assets/cenario/tiles.png (ver TILES abaixo).
-    cenario: { chao: 'relva', muro: 'muro_terra', base: 'base_terra', rochas: [48, 49], plantas: 0.07 },
+    // Paredes de árvores e terra e portões de tábuas.
+    cenario: { chao: 'relva', muro: 'muro_terra', base: 'base_terra', porta: 'porta_madeira', rochas: [48, 49], plantas: 0.07 },
   },
   {
     nome: 'Cavernas e criptas',
@@ -74,7 +75,8 @@ export const NIVEIS = [
     obstaculos: [4, 8],
     velocidade: 1.2,
     vidaInimigos: 1.5,              // slime 2 -> 3, olho 3 -> 5 (arredonda para cima)
-    cenario: { chao: 'tijolo', muro: 'muro_pedra', base: 'base_pedra', rochas: [50, 51], plantas: 0.02 },
+    // Paredes de tijolo azul-acinzentado e portões pesados, com cintas de ferro.
+    cenario: { chao: 'tijolo', muro: 'muro_pedra', base: 'base_pedra', porta: 'porta_pesada', rochas: [50, 51], plantas: 0.02 },
   },
 ];
 
@@ -103,17 +105,19 @@ export const CORACAO = {
   pontosSeCheio: 50,
 };
 
-// Tileset do cenário (assets/cenario/tiles.png, montado por ferramentas/montar_tileset.py
-// a partir do pack Pixel Crawler). Cada linha da folha tem 8 tiles de 16x16.
+// Tileset do cenário (assets/cenario/tiles.png). O chão, as rochas e as plantas vêm do pack
+// Pixel Crawler (ferramentas/montar_tileset.py); as paredes e os portões são gerados por
+// código (ferramentas/gerar_cenario.py). Cada linha da folha tem 8 tiles de 16x16.
 // Para cada tipo: o primeiro frame e quantas variações há.
 export const TILES = {
   relva:      { inicio: 0, n: 8 },
   tijolo:     { inicio: 8, n: 8 },
-  muro_terra: { inicio: 16, n: 8 },
-  base_terra: { inicio: 24, n: 8 },   // parede vista de frente, com relva na base
-  muro_pedra: { inicio: 32, n: 8 },
-  base_pedra: { inicio: 40, n: 8 },
-  porta:      { inicio: 56, n: 1 },
+  muro_terra: { inicio: 16, n: 8 },   // copas de árvores e terra, vistas de cima
+  base_terra: { inicio: 24, n: 8 },   // parede de cima vista de frente: troncos e terra, relva na base
+  muro_pedra: { inicio: 32, n: 8 },   // tijolo azul-acinzentado visto de cima
+  base_pedra: { inicio: 40, n: 8 },   // tijolo visto de frente, com musgo na base
+  porta_madeira: { inicio: 57, n: 1 },  // portão do nível 1
+  porta_pesada:  { inicio: 58, n: 1 },  // portão do nível 2
   planta:     { inicio: 64, n: 8 },
 };
 

@@ -302,6 +302,28 @@
 - Finalidade: montar a folha a partir do novo Piskel e confirmar que só os frames da espada mudaram.
 - O que alterei/validei: o desenho no Piskel foi feito por mim.
 
+### Sessão 8 (continuação) — cenário novo e escadas
+**Objetivo:** renovar o aspeto das salas (ideias minhas): no nível 1, o chão de relva de antes, paredes de árvores e de terra e portões de madeira; no nível 2, paredes de tijolo em tons de azul e cinzento e portões de madeira mais pesados; escadas novas entre níveis.
+
+**Atividades realizadas:**
+- Desenhei no Piskel alguns tiles de teste (relva, terra e tijolo azul-acinzentado) para mostrar o estilo que queria.
+- Novo script `ferramentas/gerar_cenario.py`: desenha por código, com semente fixa, as paredes dos dois níveis (8 variações de cada), os dois portões e as escadas (`assets/cenario/escada.png`). Corre depois do `montar_tileset.py` e substitui os muros e a porta que vinham do pack.
+- Cada nível tem o seu portão (`porta` no `cenario` de `NIVEIS`). Nas paredes da esquerda e da direita o portão aparece rodado. Ao limpar a sala, os portões deixam de bloquear logo e desaparecem com um fade.
+- As escadas passaram a ser uma imagem (antes eram desenhadas na `BootScene`).
+
+**Problema:** ao pisar as escadas, durante o fade para o nível seguinte, o Calan continuava a andar e podia sair de cima das escadas.
+
+**Solução:** na `GameScene`, enquanto `aMudar` é verdadeiro, o Calan deixa de ler os comandos. Ao descer, o corpo físico é desligado e o Calan vai para o meio dos degraus, a encolher e a desaparecer, como se descesse. Testado: com a seta carregada durante a descida, o Calan não sai do sítio.
+
+**Decisões:**
+- Nas paredes do nível 1 há 6 variações de árvores e 2 de terra: com metade de cada, a parede parecia um tabuleiro de xadrez.
+- Os tiles gerados por código têm menos detalhe do que desenhados à mão, mas podem ser ajustados e gerados de novo a qualquer momento.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: script que gera as paredes, os portões e as escadas, ligação ao jogo, correção da descida e testes.
+- O que alterei/validei: as ideias do cenário novo e da correção das escadas foram minhas; os tiles de teste que desenhei serviram de base às cores do tijolo.
+
 ---
 
 # Declaração de utilização de IA

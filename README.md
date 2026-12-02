@@ -23,7 +23,8 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 - `src/entities/` — Calan (salas), CalanLateral (boss), Inimigo, Slime, Olho e Boss
 - `src/config.js` — constantes (tile, escala, velocidades)
 - `assets/` — folhas de sprites, cenário (`cenario/`) e sons (`sons/`)
-- `ferramentas/` — scripts Python que geram os sons e montam as folhas do cenário e do Calan
+- `ferramentas/` — scripts Python que geram os sons e montam as folhas do cenário e do Calan.
+  Para refazer o cenário das salas: primeiro `montar_tileset.py` (chão, rochas e plantas do pack), depois `gerar_cenario.py` (paredes, portões e escadas).
 
 ## Controlos
 - Salas (vista de cima): setas ou WASD para andar, ESPAÇO ou J para atacar.

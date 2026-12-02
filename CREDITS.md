@@ -2,11 +2,12 @@
 
 ## Arte original
 - Sprites do Calan, slime, olho com chamas e boss: desenhados pelo autor do projeto.
+- Paredes das salas (árvores e terra no nível 1, tijolo azul-acinzentado no nível 2), portões e escadas: gerados por código (`ferramentas/gerar_cenario.py`), sem material de terceiros. As cores do tijolo vêm de um tile desenhado pelo autor no Piskel.
 
 ## Cenário (material não original)
 - **Pixel Crawler - Free Pack (Exterior 0.1)**, de Anokolisa (Patreon: https://www.patreon.com/Anokolisa, Twitter: https://twitter.com/Anokolisa).
   - Ficheiros usados: `Tilesets/Floors_Tiles.png`, `Tilesets/Wall_Variations.png`, `Tilesets/Dungeon_Tiles.png`, `Props/Static/Rocks.png`, `Props/Static/Vegetation.png`, `Props/Static/Resources.png` (moeda), `Props/Static/Esoteric.png` (poção).
-  - Os tiles escolhidos foram copiados pelo script `ferramentas/montar_tileset.py` para `assets/cenario/tiles.png` (salas: chão, muros, rochas, porta e plantas) e `assets/cenario/cripta.png` (arena do boss: tijolo, teto, colunas, chão, plataformas, janelas, estandartes e porta) e `assets/cenario/itens.png` (ícones dos baús: moeda e poção).
+  - Os tiles escolhidos foram copiados pelo script `ferramentas/montar_tileset.py` para `assets/cenario/tiles.png` (salas: chão, rochas e plantas; os muros e a porta do pack são depois substituídos pelo `gerar_cenario.py`) e `assets/cenario/cripta.png` (arena do boss: tijolo, teto, colunas, chão, plataformas, janelas, estandartes e porta) e `assets/cenario/itens.png` (ícones dos baús: moeda e poção).
   - Licença do autor (`Terms.txt`): uso livre em projetos, incluindo de estudo; os assets podem ser alterados; não podem ser vendidos como produto final.
 
 ## Som

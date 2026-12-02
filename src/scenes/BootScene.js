@@ -24,6 +24,8 @@ export default class BootScene extends Phaser.Scene {
     // Cenário: tileset montado a partir do pack Pixel Crawler (ver CREDITS.md).
     this.load.spritesheet('tiles', asset('cenario/tiles.png'), { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet('cripta', asset('cenario/cripta.png'), { frameWidth: 16, frameHeight: 16 });
+    // Escadas para o nível seguinte (32x32, geradas por ferramentas/gerar_cenario.py).
+    this.load.image('escada', asset('cenario/escada.png'));
     // Ícones dos baús: 0 moeda, 1 poção (do pack Pixel Crawler).
     this.load.spritesheet('itens', asset('cenario/itens.png'), { frameWidth: 16, frameHeight: 16 });
     // Boss: 0 cara normal, 1 cara ferida, 2 cara de ataque; 3 mão, 4 mão a cair, 5 mão a lançar;
@@ -75,7 +77,7 @@ export default class BootScene extends Phaser.Scene {
     this.anims.create({ key: 'olho-parado', frames: this.anims.generateFrameNumbers('olho', { frames: [0, 1] }), frameRate: 5, repeat: -1 });
   }
 
-  // Pequenas texturas desenhadas por código (bola de fogo, baú, escada).
+  // Pequenas texturas desenhadas por código (bola de fogo, coração, baú).
   criarTexturas() {
     const g = this.add.graphics();
 
@@ -100,15 +102,6 @@ export default class BootScene extends Phaser.Scene {
     g.fillStyle(0x6b4220).fillRect(1, 3, 14, 4);
     g.fillStyle(0xe0b33a).fillRect(0, 6, 16, 1).fillRect(7, 6, 2, 3);
     g.generateTexture('bau', 16, 14);
-    g.clear();
-
-    // Escada para o nível seguinte 32x32 (um buraco com degraus).
-    g.fillStyle(0x0b0b10).fillRect(0, 0, 32, 32);
-    for (let i = 0; i < 4; i++) {
-      g.fillStyle(0x8c8577 - i * 0x111111).fillRect(2 + i * 2, 4 + i * 7, 28 - i * 4, 4);
-    }
-    g.lineStyle(2, 0xd9c48a).strokeRect(1, 1, 30, 30);
-    g.generateTexture('escada', 32, 32);
 
     g.destroy();
   }

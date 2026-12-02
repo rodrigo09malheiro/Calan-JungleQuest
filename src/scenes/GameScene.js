@@ -116,15 +116,18 @@ export default class GameScene extends Phaser.Scene {
       }
     }
 
-    // Portas: enquanto houver inimigos, ficam fechadas (bloqueiam a passagem).
+    // Portas: enquanto houver inimigos, ficam fechadas com um portão (bloqueiam a passagem).
+    // Cada nível tem o seu portão; nas paredes da esquerda e da direita o portão aparece rodado.
     this.portasFechadas = this.physics.add.staticGroup();
+    const portao = TILES[cen.porta].inicio;
+    const rotacao = { cima: 0, baixo: 0, esq: -90, dir: 90 };
     this.zonasPorta = [];
     for (const [dir, tiles] of Object.entries(PORTAS)) {
       if (this.sala.vizinhos[dir] === null) continue;
       for (const [tx, ty] of tiles) {
         const x = tx * TILE + TILE / 2, y = ty * TILE + TILE / 2;
         if (!this.sala.limpa) {
-          this.portasFechadas.create(x, y, 'tiles', TILES.porta.inicio);
+          this.portasFechadas.create(x, y, 'tiles', portao).setAngle(rotacao[dir]);
         }
         // Zona invisível no vão da porta: ao pisá-la, o Calan passa para a sala vizinha.
         const zona = this.add.zone(x, y, TILE, TILE);
@@ -310,9 +313,14 @@ export default class GameScene extends Phaser.Scene {
 
     this.time.delayedCall(250, () => {
       this.sons.tocar('porta');
-      this.portasFechadas.clear(true, true);   // remove os blocos das portas
       this.projeteis.clear(true, true);
       this.mostrarRecompensas(true);
+      // Os portões abrem: deixam logo de bloquear e desaparecem com um fade curto.
+      for (const p of this.portasFechadas.getChildren()) p.body.enable = false;
+      this.tweens.add({
+        targets: this.portasFechadas.getChildren(), alpha: 0, duration: 200,
+        onComplete: () => this.portasFechadas.clear(true, true),
+      });
     });
   }
 
@@ -427,12 +435,20 @@ export default class GameScene extends Phaser.Scene {
 
   // O Calan pisou a escada da sala de saída: passa ao nível seguinte (gerado de novo)
   // ou, no último nível, desce para a arena do boss.
+  // Durante a transição o Calan fica preso às escadas: deixa de ler os comandos (ver update),
+  // vai para o meio dos degraus e encolhe, como se descesse.
   descer() {
     if (this.aMudar) return;
     this.aMudar = true;
     this.sons.tocar('nivel');
     this.partida.somarPontos(1000);
     this.calan.setVelocity(0, 0);
+    this.calan.body.enable = false;
+    this.calan.anims.play('calan-andar-cima', true);
+    this.tweens.add({
+      targets: this.calan, x: this.escada.x, y: this.escada.y + 4, scale: 0.6, alpha: 0,
+      duration: 500, ease: 'Sine.easeIn',
+    });
     this.cameras.main.fadeOut(500);
     this.cameras.main.once('camerafadeoutcomplete', () => {
       if (this.partida.ultimoNivel) {
@@ -463,7 +479,8 @@ export default class GameScene extends Phaser.Scene {
 
   // Ciclo de jogo: o Phaser chama update() a cada frame (~60 vezes por segundo).
   update(time) {
-    this.calan.update(time);
+    // A mudar de sala ou de nível, o Calan não se mexe (fica na porta ou nas escadas).
+    if (!this.aMudar) this.calan.update(time);
     for (const inimigo of this.inimigos.getChildren()) inimigo.update(time, this.calan);
   }
 }
