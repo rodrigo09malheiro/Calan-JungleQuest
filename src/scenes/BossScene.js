@@ -162,7 +162,7 @@ export default class BossScene extends Phaser.Scene {
   }
 
   // ---------- Combate ----------
-  // Golpe do Calan: zona de dano à frente (como nas salas). O arco vem desenhado nos frames do Calan.
+  // Golpe do Calan: zona de dano à frente (como nas salas). O desenho do golpe vem nos frames do Calan.
   golpe(calan) {
     this.sons.tocar('golpe');
     const arma = this.partida.arma;

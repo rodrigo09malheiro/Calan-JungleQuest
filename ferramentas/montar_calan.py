@@ -1,13 +1,13 @@
-# Monta assets/calan.png a partir do ficheiro do Piskel (calan_vfinal3.piskel).
+# Monta assets/calan.png a partir do ficheiro do Piskel (calan_vfinal4.piskel).
 #
 # O Piskel tem 19 frames de 48x48, por esta ordem (frente, lado, costas):
 #   0-2 parado          3-5 andar 1          6-8 andar 2
 #   9-11 murro: preparar           12-14 murro: golpe (com o arco desenhado)
-#   15 parado de frente (variante, não usado)   16-18 espada: golpe (com o arco desenhado)
+#   15 parado de frente (variante, não usado)   16-18 espada: golpe (só a lâmina, sem arco)
 # Em todos os frames os pés estão na linha 35 e o corpo centrado na coluna 24,
 # por isso basta copiar os frames para uma grelha, sem ajustes.
 #
-# Uso: python ferramentas/montar_calan.py "<pasta>/calan_vfinal3.piskel" assets/calan.png
+# Uso: python ferramentas/montar_calan.py "<pasta>/calan_vfinal4.piskel" assets/calan.png
 import base64
 import io
 import json

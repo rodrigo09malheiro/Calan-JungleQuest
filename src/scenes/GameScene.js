@@ -224,7 +224,7 @@ export default class GameScene extends Phaser.Scene {
   // ---------- Combate ----------
   // Chamado pelo evento 'calan-ataca' (emitido em Calan.atacar()).
   // O alcance, a zona e o dano dependem da arma: mãos ou espada (ARMAS em config.js).
-  // O desenho do golpe (com o arco) está nos frames de ataque do Calan; aqui só se trata do dano.
+  // O desenho do golpe está nos frames de ataque do Calan; aqui só se trata do dano.
   golpe(calan) {
     this.sons.tocar('golpe');
     const arma = this.partida.arma;

@@ -13,8 +13,8 @@ export const ECRA_ALTURA = SALA_ALTURA * TILE * SCALE + HUD_ALTURA;   // 624 da 
 
 export const VEL_CALAN = 70;       // píxeis de arte por segundo
 // Folha do Calan (assets/calan.png, montada por ferramentas/montar_calan.py a partir
-// do calan_vfinal3.piskel): grelha 4x5 de células 48x48. Em todos os frames os pés estão
-// na linha 35 e o corpo centrado; os golpes já trazem o arco desenhado.
+// do calan_vfinal4.piskel): grelha 4x5 de células 48x48. Em todos os frames os pés estão
+// na linha 35 e o corpo centrado; o murro traz o arco desenhado e a espada só a lâmina.
 export const FRAME_CALAN = 48;     // largura de uma célula
 export const ALTURA_CALAN = 48;    // altura de uma célula
 export const PES_CALAN = 35;       // linha dos pés dentro da célula (origem do sprite)

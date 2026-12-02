@@ -289,6 +289,19 @@
 - Finalidade: diagnóstico do bug, correção e teste.
 - O que alterei/validei: encontrei o bug a jogar no telemóvel e enviei a captura de ecrã.
 
+### Sessão 8 (continuação) — espada sem arco
+**Objetivo:** tirar o arco dos golpes de espada (ideia minha): um arco só faz sentido com mais frames de animação, e com um único frame ficava estranho.
+
+**Atividades realizadas:**
+- Redesenhei os 3 frames da espada no Piskel (`calan_vfinal4.piskel`): fica só a lâmina. O murro continua com o arco.
+- Voltei a montar `assets/calan.png` com o `ferramentas/montar_calan.py`. Comparei com a folha anterior: só mudaram os frames 16 a 18 e os pés continuam na linha 35, por isso o código não mudou (só os comentários).
+- A zona de dano da espada fica igual (alcance 15, lado 24), porque a lâmina chega ao mesmo sítio.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: montar a folha a partir do novo Piskel e confirmar que só os frames da espada mudaram.
+- O que alterei/validei: o desenho no Piskel foi feito por mim.
+
 ---
 
 # Declaração de utilização de IA

@@ -44,7 +44,7 @@ export default class BootScene extends Phaser.Scene {
     //   parado: 0 frente, 1 lado, 2 costas
     //   andar 1: 3, 4, 5      andar 2: 6, 7, 8
     //   murro (sem espada): preparar 9, 10, 11 -> golpe 12, 13, 14      espada: 16, 17, 18
-    //   (os golpes 12-14 e 16-18 já trazem o arco desenhado)
+    //   (o murro 12-14 traz o arco desenhado; a espada 16-18 mostra só a lâmina)
     // O ciclo de andar usa o "parado" como frame de passagem: andar1, parado, andar2, parado.
     const anda = (chave, a, p, b) =>
       this.anims.create({
