@@ -13,7 +13,7 @@
 ## Som
 - Efeitos sonoros gerados por código (`ferramentas/gerar_sons.py`), sem material de terceiros.
 
-## Referências e material não original (a completar antes da entrega)
+## Referências visuais (material não original, não incluído no projeto)
 
 - Referência do cabelo e do barrete do Link (Nintendo): inspiração visual.
-- Imagens de referência do slime, do olho com chamas e da caveira/boss: indicar a origem.
+- Slime, olho com chamas e boss (caveira com mãos): desenhados por mim a partir de uma fan art em pixel art de bosses do jogo **Terraria** (King Slime, Eye of Cthulhu e Skeletron; Terraria © Re-Logic), do utilizador **Cepolla** no Reddit, publicada como "Did small versions of some bosses" (r/Terraria) e "[OC] Some small terraria bosses I did for fun" (r/PixelArt). A imagem original não faz parte do projeto.

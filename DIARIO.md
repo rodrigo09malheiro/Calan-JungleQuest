@@ -324,6 +324,11 @@
 - Finalidade: script que gera as paredes, os portões e as escadas, ligação ao jogo, correção da descida e testes.
 - O que alterei/validei: as ideias do cenário novo e da correção das escadas foram minhas; os tiles de teste que desenhei serviram de base às cores do tijolo.
 
+### Sessão 8 (continuação) — origem das referências dos inimigos
+**Atividades realizadas:**
+- Encontrei a origem da imagem que usei como referência para o slime, o olho com chamas e o boss: uma fan art em pixel art de bosses do Terraria (King Slime, Eye of Cthulhu e Skeletron), do utilizador Cepolla no Reddit (r/Terraria e r/PixelArt). Fiz a pesquisa inversa da imagem no Google.
+- Acrescentei a referência ao `CREDITS.md`. Os sprites do jogo foram desenhados por mim; a imagem original não está no projeto.
+
 ---
 
 # Declaração de utilização de IA
