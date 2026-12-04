@@ -63,8 +63,14 @@ export const NIVEIS = [
     velocidade: 1,                  // multiplicador da velocidade dos inimigos
     vidaInimigos: 1,                // multiplicador da vida dos inimigos
     // Cenário: frames de assets/cenario/tiles.png (ver TILES abaixo).
-    // Paredes de árvores e terra e portões de tábuas.
-    cenario: { chao: 'relva', muro: 'muro_terra', base: 'base_terra', porta: 'porta_madeira', rochas: [48, 49], plantas: 0.07 },
+    // Paredes de árvores e portões de tábuas.
+    // lados: cada parede vista de cima tem o seu tile, com a relva desenhada do lado do chão
+    //   (esq = parede da esquerda, dir = da direita, baixo = de baixo, canto = cantos de baixo).
+    cenario: {
+      chao: 'relva', muro: 'muro_terra', base: 'base_terra', porta: 'porta_madeira',
+      lados: { esq: 16, dir: 17, baixo: 18, canto: 19 },
+      rochas: [48, 49], plantas: 0.07,
+    },
   },
   {
     nome: 'Cavernas e criptas',
@@ -106,14 +112,15 @@ export const CORACAO = {
 };
 
 // Tileset do cenário (assets/cenario/tiles.png). O chão, as rochas e as plantas vêm do pack
-// Pixel Crawler (ferramentas/montar_tileset.py); as paredes e os portões são gerados por
-// código (ferramentas/gerar_cenario.py). Cada linha da folha tem 8 tiles de 16x16.
+// Pixel Crawler (ferramentas/montar_tileset.py); as paredes e os portões foram gerados por
+// código (ferramentas/gerar_cenario.py) e a folha foi depois retocada à mão no Piskel.
+// Cada linha da folha tem 8 tiles de 16x16; n = quantas variações existem nessa linha.
 // Para cada tipo: o primeiro frame e quantas variações há.
 export const TILES = {
   relva:      { inicio: 0, n: 8 },
   tijolo:     { inicio: 8, n: 8 },
-  muro_terra: { inicio: 16, n: 8 },   // copas de árvores e terra, vistas de cima
-  base_terra: { inicio: 24, n: 8 },   // parede de cima vista de frente: troncos e terra, relva na base
+  muro_terra: { inicio: 16, n: 4 },   // copas de árvores vistas de cima (um tile por lado, ver lados)
+  base_terra: { inicio: 24, n: 5 },   // parede de cima vista de frente: troncos, relva na base
   muro_pedra: { inicio: 32, n: 8 },   // tijolo azul-acinzentado visto de cima
   base_pedra: { inicio: 40, n: 8 },   // tijolo visto de frente, com musgo na base
   porta_madeira: { inicio: 57, n: 1 },  // portão do nível 1

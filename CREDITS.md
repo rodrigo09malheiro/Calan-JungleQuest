@@ -2,7 +2,7 @@
 
 ## Arte original
 - Sprites do Calan, slime, olho com chamas e boss: desenhados pelo autor do projeto.
-- Paredes das salas (árvores e terra no nível 1, tijolo azul-acinzentado no nível 2), portões e escadas: gerados por código (`ferramentas/gerar_cenario.py`), sem material de terceiros. As cores do tijolo vêm de um tile desenhado pelo autor no Piskel.
+- Paredes das salas (árvores no nível 1, tijolo azul-acinzentado no nível 2), portões e escadas: gerados por código (`ferramentas/gerar_cenario.py`), sem material de terceiros, e retocados pelo autor no Piskel. As cores do tijolo vêm de um tile desenhado pelo autor.
 
 ## Cenário (material não original)
 - **Pixel Crawler - Free Pack (Exterior 0.1)**, de Anokolisa (Patreon: https://www.patreon.com/Anokolisa, Twitter: https://twitter.com/Anokolisa).

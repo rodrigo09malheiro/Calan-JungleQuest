@@ -5,6 +5,9 @@
 # Copia tiles de 16x16 das folhas originais para uma folha nova, uma categoria por linha
 # (8 tiles por linha). A ordem tem de bater com TILES e TILES_CRIPTA em src/config.js.
 #
+# ATENÇÃO: o tiles.png final foi retocado à mão no Piskel; correr este script outra vez
+# apaga esses retoques (a cripta.png e a itens.png não foram retocadas).
+#
 # Uso: python ferramentas/montar_tileset.py "<pasta do pack>/Environment" [pasta de saída]
 import sys
 from PIL import Image

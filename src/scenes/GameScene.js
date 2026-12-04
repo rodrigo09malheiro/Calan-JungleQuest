@@ -100,7 +100,7 @@ export default class GameScene extends Phaser.Scene {
         const t = g[ty][tx];
         if (t === 1) {
           // Parede: a de cima mostra a face do muro (vista de frente), as outras o topo.
-          const frame = variacao(ty === 0 ? cen.base : cen.muro);
+          const frame = ty === 0 ? variacao(cen.base) : this.paredeDeCima(cen, tx, ty, variacao);
           this.paredes.create(x, y, 'tiles', frame);   // cria a imagem e o corpo estático
           continue;
         }
@@ -136,6 +136,18 @@ export default class GameScene extends Phaser.Scene {
         this.zonasPorta.push(zona);
       }
     }
+  }
+
+  // Frame de uma parede vista de cima (esquerda, direita ou de baixo).
+  // Se o nível define 'lados', cada parede usa o seu tile, com a relva virada para o chão;
+  // senão escolhe uma variação ao acaso.
+  paredeDeCima(cen, tx, ty, variacao) {
+    const lados = cen.lados;
+    if (!lados) return variacao(cen.muro);
+    const deBaixo = ty === SALA_ALTURA - 1;
+    const canto = tx === 0 || tx === SALA_LARGURA - 1;
+    if (deBaixo) return canto ? lados.canto : lados.baixo;
+    return tx === 0 ? lados.esq : lados.dir;
   }
 
   // Cria os inimigos da sala a partir da lista gerada pelo GeradorNivel (tipo e tile).

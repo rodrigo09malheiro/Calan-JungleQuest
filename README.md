@@ -24,7 +24,7 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 - `src/config.js` — constantes (tile, escala, velocidades)
 - `assets/` — folhas de sprites, cenário (`cenario/`) e sons (`sons/`)
 - `ferramentas/` — scripts Python que geram os sons e montam as folhas do cenário e do Calan.
-  Para refazer o cenário das salas: primeiro `montar_tileset.py` (chão, rochas e plantas do pack), depois `gerar_cenario.py` (paredes, portões e escadas).
+  O cenário das salas foi feito com `montar_tileset.py` (chão, rochas e plantas do pack) e `gerar_cenario.py` (paredes, portões e escadas), e o `tiles.png` foi depois retocado à mão no Piskel. Correr os scripts outra vez apaga esses retoques.
 
 ## Controlos
 - Salas (vista de cima): setas ou WASD para andar, ESPAÇO ou J para atacar.
