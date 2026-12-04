@@ -29,6 +29,7 @@ export default class GameScene extends Phaser.Scene {
     this.sala = this.partida.sala;
     this.cfg = this.partida.cfg;
     this.sons = new Sons(this);
+    this.sons.tocarMusica(this.cfg.musica);   // se já estiver a tocar (mudou de sala), continua
     this.aMudar = false;          // evita mudar de sala duas vezes seguidas
     this.inicioSala = this.time.now;
     this.danoNestaSala = 0;

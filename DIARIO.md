@@ -370,6 +370,28 @@
 - Finalidade: sugerir formas de dar mais feedback ao jogador, implementar as escolhidas e testar.
 - O que alterei/validei: a barra de vida dos inimigos foi ideia de um colega; escolhi as ideias a usar e pedi que o código ficasse simples.
 
+### Sessão 9 (continuação) — música de fundo
+**Objetivo:** pôr a música de fundo prometida no relatório inicial (faltava; só havia efeitos sonoros).
+**Atividades realizadas:**
+- Uma música para cada parte do jogo: nível 1 (ré dórico, 120 bpm, de aventura), nível 2 (lá menor, 84 bpm, sombria, com arpejos e pingos de água) e boss (mi menor, 152 bpm, rápida).
+- As músicas são geradas pelo script `ferramentas/gerar_musica.py`, do mesmo género do `gerar_sons.py`: cada música é uma pauta de notas ("E5:0.5" = mi durante meio tempo), mais os acordes de cada compasso, que dão o baixo e os arpejos, e uma bateria feita com ruído.
+- No jogo, `Sons.js` ganhou `tocarMusica()` e `pararMusica()`. O som do Phaser é do jogo inteiro, por isso a música continua quando a `GameScene` reinicia ao mudar de sala: se a música certa já está a tocar, não recomeça.
+- O menu e o ecrã de resultados param a música. Quando o guardião é derrotado a música pára, para se ouvir a fanfarra de vitória.
+
+**Problemas:**
+- Pensei usar músicas de Ocarina of Time (Nintendo), mas são protegidas por direitos de autor e o repositório e o site são públicos: dar os créditos não dá o direito de as usar, e o repositório podia ser removido.
+
+**Solução:**
+- Músicas originais geradas por código: não há risco e contam como material original.
+
+**Testes:**
+- Confirmei a música certa em cada parte: menu sem música, nível 1, mudança de sala sem recomeçar, nível 2, boss, silêncio na vitória, resultados sem música e de novo o nível 1 ao jogar outra vez.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: compor as três músicas, escrever o script que as gera e ligá-las ao jogo.
+- O que alterei/validei: decidi não usar as músicas de Ocarina of Time e optar por música original.
+
 ---
 
 # Declaração de utilização de IA

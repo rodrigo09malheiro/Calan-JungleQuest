@@ -24,6 +24,7 @@ export default class BossScene extends Phaser.Scene {
     this.partida = this.registry.get('partida');
     const p = this.partida;
     this.sons = new Sons(this);
+    this.sons.tocarMusica('boss');
     this.aTerminar = false;
 
     // 1) Dificuldade adaptativa: avalia o desempenho (se ainda não foi avaliado).
@@ -248,6 +249,7 @@ export default class BossScene extends Phaser.Scene {
     this.partida.somarPontos(bonus);
     this.partida.bossDerrotado = true;
     this.feiticos.clear(true, true);
+    this.sons.pararMusica();   // silêncio para se ouvir a fanfarra de vitória
     this.sons.tocar('vitoria');
     this.textoFlutuante(this.boss.x, this.boss.y, `Guardião derrotado! +${bonus}`, '#9fffa8');
     this.time.delayedCall(2500, () => this.terminar(true));

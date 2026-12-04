@@ -1,5 +1,5 @@
 import { FRAME_CALAN, ALTURA_CALAN } from '../config.js';
-import { LISTA_SONS } from '../sistemas/Sons.js';
+import { LISTA_SONS, LISTA_MUSICAS } from '../sistemas/Sons.js';
 
 // Caminho de um asset com um número diferente em cada arranque (?v=...).
 // Assim o navegador pede sempre a versão atual do ficheiro e nunca usa uma imagem
@@ -33,6 +33,8 @@ export default class BootScene extends Phaser.Scene {
     this.load.spritesheet('boss', asset('boss.png'), { frameWidth: 64, frameHeight: 64 });
 
     for (const nome of LISTA_SONS) this.load.audio(nome, asset(`sons/${nome}.wav`));
+    // Músicas de fundo (chave 'musica_nivel1', 'musica_nivel2' e 'musica_boss').
+    for (const nome of LISTA_MUSICAS) this.load.audio('musica_' + nome, asset(`musica/${nome}.wav`));
   }
 
   create() {

@@ -1,12 +1,14 @@
 import { ECRA_LARGURA } from '../config.js';
 import Partida from '../sistemas/Partida.js';
 import Toque from '../sistemas/Toque.js';
+import Sons from '../sistemas/Sons.js';
 
 // Ecrã inicial com título e instruções.
 export default class MenuScene extends Phaser.Scene {
   constructor() { super('Menu'); }
 
   create() {
+    new Sons(this).pararMusica();   // no menu não há música (ex.: ao sair de uma partida com ESC)
     const cx = ECRA_LARGURA / 2;
     this.add.text(cx, 130, 'Calan: Jungle Quest', { fontSize: '48px', color: '#ffffff' }).setOrigin(0.5);
     this.add.text(cx, 190, 'As ruínas mudam a cada entrada.', { fontSize: '20px', color: '#9fd8a8' }).setOrigin(0.5);

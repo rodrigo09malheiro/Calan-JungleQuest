@@ -12,6 +12,7 @@
 
 ## Som
 - Efeitos sonoros gerados por código (`ferramentas/gerar_sons.py`), sem material de terceiros.
+- Músicas de fundo (nível 1, nível 2 e boss): chiptune original composto para o jogo e gerado por código (`ferramentas/gerar_musica.py`), sem material de terceiros.
 
 ## Referências visuais (material não original, não incluído no projeto)
 

@@ -54,6 +54,7 @@ export const INIMIGOS = {
 export const NIVEIS = [
   {
     nome: 'Selva em ruínas',
+    musica: 'nivel1',               // música de fundo (assets/musica/nivel1.wav)
     salas: 6,                       // número de salas geradas
     orcamentoBase: 2,               // pontos de dificuldade de uma sala perto da entrada
     orcamentoPorDistancia: 1,       // pontos extra por cada sala de distância à entrada
@@ -74,6 +75,7 @@ export const NIVEIS = [
   },
   {
     nome: 'Cavernas e criptas',
+    musica: 'nivel2',
     salas: 8,
     orcamentoBase: 4,
     orcamentoPorDistancia: 1,

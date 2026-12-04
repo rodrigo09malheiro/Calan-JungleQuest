@@ -2,12 +2,14 @@ import { ECRA_LARGURA, VIDA_CALAN, BOSS } from '../config.js';
 import Partida from '../sistemas/Partida.js';
 import Recordes from '../sistemas/Recordes.js';
 import Toque from '../sistemas/Toque.js';
+import Sons from '../sistemas/Sons.js';
 
 // Resultados: pontuação final, avaliação do desempenho e melhores pontuações.
 export default class GameOverScene extends Phaser.Scene {
   constructor() { super('GameOver'); }
 
   create(data) {
+    new Sons(this).pararMusica();   // a música do nível ou do boss acaba com a partida
     const cx = ECRA_LARGURA / 2;
     const p = this.registry.get('partida');
     const vitoria = data && data.vitoria;
