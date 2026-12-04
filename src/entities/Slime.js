@@ -5,8 +5,10 @@ import Inimigo from './Inimigo.js';
 export default class Slime extends Inimigo {
   constructor(scene, x, y, nivel) {
     super(scene, x, y, 'slime', 'slime', nivel);
-    this.body.setSize(16, 10);
-    this.body.setOffset(7, 14);
+    // Corpo à medida do desenho (o slime parado ocupa 20x16 px no frame de 30x24):
+    // 18x12 na parte de baixo, deixando de fora só a ponta arredondada de cima.
+    this.body.setSize(18, 12);
+    this.body.setOffset(7, 12);
     this.proximoSalto = scene.time.now + Phaser.Math.Between(400, 1200);
     this.anims.play('slime-parado');
   }

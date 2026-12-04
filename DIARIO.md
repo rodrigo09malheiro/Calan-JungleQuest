@@ -342,6 +342,20 @@
 - Finalidade: comparar a folha retocada com a anterior, ajustar o número de variações e testar.
 - O que alterei/validei: os retoques no Piskel foram feitos por mim.
 
+### Sessão 9 (continuação) — hitboxes à medida dos desenhos
+**Atividades realizadas:**
+- Achei que algumas hitboxes não encaixavam bem. Liguei o modo de depuração do Arcade (`drawDebug`) para ver todas as caixas por cima dos sprites e comparei-as com o tamanho real de cada desenho.
+- Dano no Calan: a hitbox do Calan só tem os pés (12x8), para bater nas paredes e nas pedras. Como o dano também usava essa caixa, uma bola de fogo podia passar pela cabeça sem acertar. Agora o dano usa uma zona do corpo inteiro (12x22, `zonaCorpo()` no `Calan.js`), verificada em cada frame em `verificarDanoCalan()` na `GameScene`, com `overlapRect` como no golpe.
+- Inimigos: o slime passou de 16x10 para 18x12 e o olho de 14x12 para 16x16 (o globo inteiro, sem as chamas). Assim os golpes do Calan acertam onde se vê o inimigo.
+- Pedras: o corpo deixou de ser o tile inteiro (16x16) e passou a 14x11, só onde está a rocha.
+- Parede de cima: como as paredes agora são vistas de cima, o Calan parava com os pés na borda e o corpo por cima das árvores. O corpo das paredes de cima (e dos portões de cima) desce mais 8 px (`esticarParedeDeCima`), e o Calan pára com o corpo já no chão.
+- Testei: a bola de fogo à altura da cabeça tira vida, o Calan pára mais abaixo na parede de cima e continua a passar pelas portas de cima nos dois níveis. A arena do boss já estava bem e não mexi.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: medir os desenhos, propor os tamanhos novos das hitboxes, alterar o código e testar.
+- O que alterei/validei: fui eu que notei que as hitboxes não encaixavam e pedi a correção.
+
 ---
 
 # Declaração de utilização de IA

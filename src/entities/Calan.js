@@ -20,7 +20,8 @@ export default class Calan extends Phaser.Physics.Arcade.Sprite {
     // Os pés estão na linha PES_CALAN da célula (à volta há espaço para a espada e o arco do murro).
     this.setOrigin(0.5, PES_CALAN / ALTURA_CALAN);
 
-    // Hitbox pequena junto aos pés (12x8), para o corpo poder "passar por trás" das paredes de cima.
+    // Hitbox pequena junto aos pés (12x8): é a que bate nas paredes e nas pedras, para o corpo
+    // poder "passar por trás" delas. Para levar dano conta o corpo inteiro (ver zonaCorpo()).
     const larg = 12, alt = 8;
     this.body.setSize(larg, alt);
     this.body.setOffset((FRAME_CALAN - larg) / 2, PES_CALAN - alt);
@@ -119,6 +120,12 @@ export default class Calan extends Phaser.Physics.Arcade.Sprite {
       this.anims.stop();
       this.setFrame(FRAME_PARADO[this.direcao]);
     });
+  }
+
+  // Zona do corpo inteiro (hurtbox), da cabeça aos pés: 12x22 px, medida no desenho do Calan.
+  // A cena usa-a para ver se um inimigo ou uma bola de fogo lhe tocou (não só nos pés).
+  zonaCorpo() {
+    return { x: this.x - 6, y: this.y - 22, largura: 12, altura: 22 };
   }
 
   podeLevarDano(time) {

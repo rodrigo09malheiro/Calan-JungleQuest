@@ -101,7 +101,8 @@ export default class GameScene extends Phaser.Scene {
         if (t === 1) {
           // Parede: todas são vistas de cima (copas de árvores ou topo do muro).
           const frame = this.frameParede(cen, tx, ty, variacao);
-          this.paredes.create(x, y, 'tiles', frame);   // cria a imagem e o corpo estático
+          const parede = this.paredes.create(x, y, 'tiles', frame);   // cria a imagem e o corpo estático
+          if (ty === 0) this.esticarParedeDeCima(parede);
           continue;
         }
         this.add.image(x, y, 'tiles', variacao(cen.chao)).setDepth(-1000);
@@ -109,6 +110,8 @@ export default class GameScene extends Phaser.Scene {
           // Pedra: uma rocha do nível, ordenada pela base (o Calan pode passar "por trás").
           const pedra = this.paredes.create(x, y, 'tiles', rng.escolher(cen.rochas));
           pedra.setDepth(y + TILE / 2);
+          // O desenho da rocha não enche o tile todo: o corpo fica só onde está a rocha (14x11).
+          pedra.body.setSize(14, 11, false).setOffset(1, 3);
         } else if (rng.chance(cen.plantas)) {
           // Decoração sem colisão: ervas e flores pelo chão.
           this.add.image(x, y, 'tiles', variacao('planta')).setDepth(-900);
@@ -127,7 +130,8 @@ export default class GameScene extends Phaser.Scene {
       for (const [tx, ty] of tiles) {
         const x = tx * TILE + TILE / 2, y = ty * TILE + TILE / 2;
         if (!this.sala.limpa) {
-          this.portasFechadas.create(x, y, 'tiles', portao).setAngle(rotacao[dir]);
+          const fechada = this.portasFechadas.create(x, y, 'tiles', portao).setAngle(rotacao[dir]);
+          if (ty === 0) this.esticarParedeDeCima(fechada);   // igual às paredes à volta
         }
         // Zona invisível no vão da porta: ao pisá-la, o Calan passa para a sala vizinha.
         const zona = this.add.zone(x, y, TILE, TILE);
@@ -136,6 +140,14 @@ export default class GameScene extends Phaser.Scene {
         this.zonasPorta.push(zona);
       }
     }
+  }
+
+  // As paredes de cima são vistas de cima, mas o Calan e os inimigos só batem com os pés.
+  // Sem isto, os pés paravam na borda da parede e a cabeça e o corpo ficavam por cima das
+  // árvores (ou do muro). O corpo da parede desce mais 8 px pelo chão, para o boneco parar
+  // com o corpo já no chão (fica só a ponta da cabeça a tapar a borda, como é costume).
+  esticarParedeDeCima(parede) {
+    parede.body.setSize(TILE, TILE + 8, false).setOffset(0, 0);
   }
 
   // Frame de uma parede. Se o nível define 'lados', cada parede usa o seu tile, com a relva
@@ -221,12 +233,8 @@ export default class GameScene extends Phaser.Scene {
     // Proteção extra: os inimigos nunca passam pelos vãos das portas.
     for (const zona of this.zonasPorta) this.physics.add.collider(this.inimigos, zona);
 
-    // Tocar num inimigo ou numa bola de fogo tira vida ao Calan.
-    this.physics.add.overlap(this.calan, this.inimigos, (calan, inimigo) => this.calanAtingido(inimigo.x, inimigo.y), null, this);
-    this.physics.add.overlap(this.calan, this.projeteis, (calan, bola) => {
-      this.calanAtingido(bola.x, bola.y);
-      bola.destroy();
-    }, null, this);
+    // O dano ao Calan (tocar num inimigo ou numa bola de fogo) não usa um overlap: é visto
+    // em cada frame com a zona do corpo inteiro, em verificarDanoCalan().
     // As bolas de fogo desaparecem ao bater numa parede ou porta.
     this.physics.add.collider(this.projeteis, this.paredes, (bola) => bola.destroy());
     this.physics.add.collider(this.projeteis, this.portasFechadas, (bola) => bola.destroy());
@@ -279,6 +287,24 @@ export default class GameScene extends Phaser.Scene {
     const v = new Phaser.Math.Vector2(this.calan.x - olho.x, this.calan.y - 8 - (olho.y - 10)).normalize().scale(90 * this.cfg.velocidade);
     bola.setVelocity(v.x, v.y);
     this.time.delayedCall(3000, () => bola.destroy());   // não fica a voar para sempre
+  }
+
+  // Chamado em cada frame: procura inimigos e bolas de fogo dentro da zona do corpo do Calan.
+  // A hitbox física do Calan só tem os pés (para as paredes); se o dano usasse essa,
+  // uma bola de fogo podia passar pela cabeça ou pelo tronco sem lhe acertar.
+  verificarDanoCalan() {
+    const z = this.calan.zonaCorpo();
+    const corpos = this.physics.overlapRect(z.x, z.y, z.largura, z.altura, true, false);
+    for (const corpo of corpos) {
+      const alvo = corpo.gameObject;
+      if (!alvo) continue;
+      if (this.inimigos.contains(alvo)) {
+        this.calanAtingido(alvo.x, alvo.y);
+      } else if (this.projeteis.contains(alvo)) {
+        this.calanAtingido(alvo.x, alvo.y);
+        alvo.destroy();
+      }
+    }
   }
 
   // O Calan levou dano vindo do ponto (ox, oy). Ignora se estiver invulnerável
@@ -493,7 +519,10 @@ export default class GameScene extends Phaser.Scene {
   // Ciclo de jogo: o Phaser chama update() a cada frame (~60 vezes por segundo).
   update(time) {
     // A mudar de sala ou de nível, o Calan não se mexe (fica na porta ou nas escadas).
-    if (!this.aMudar) this.calan.update(time);
+    if (!this.aMudar) {
+      this.calan.update(time);
+      this.verificarDanoCalan();
+    }
     for (const inimigo of this.inimigos.getChildren()) inimigo.update(time, this.calan);
   }
 }
