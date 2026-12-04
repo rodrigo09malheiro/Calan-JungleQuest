@@ -289,7 +289,9 @@
 - Finalidade: diagnóstico do bug, correção e teste.
 - O que alterei/validei: encontrei o bug a jogar no telemóvel e enviei a captura de ecrã.
 
-### Sessão 8 (continuação) — espada sem arco
+## Sessão 9 — 2 de dezembro de 2026
+
+### Espada sem arco
 **Objetivo:** tirar o arco dos golpes de espada (ideia minha): um arco só faz sentido com mais frames de animação, e com um único frame ficava estranho.
 
 **Atividades realizadas:**
@@ -302,7 +304,7 @@
 - Finalidade: montar a folha a partir do novo Piskel e confirmar que só os frames da espada mudaram.
 - O que alterei/validei: o desenho no Piskel foi feito por mim.
 
-### Sessão 8 (continuação) — cenário novo e escadas
+### Sessão 9 (continuação) — cenário novo e escadas
 **Objetivo:** renovar o aspeto das salas (ideias minhas): no nível 1, o chão de relva de antes, paredes de árvores e de terra e portões de madeira; no nível 2, paredes de tijolo em tons de azul e cinzento e portões de madeira mais pesados; escadas novas entre níveis.
 
 **Atividades realizadas:**
@@ -324,12 +326,14 @@
 - Finalidade: script que gera as paredes, os portões e as escadas, ligação ao jogo, correção da descida e testes.
 - O que alterei/validei: as ideias do cenário novo e da correção das escadas foram minhas; os tiles de teste que desenhei serviram de base às cores do tijolo.
 
-### Sessão 8 (continuação) — origem das referências dos inimigos
+### Sessão 9 (continuação) — origem das referências dos inimigos
 **Atividades realizadas:**
 - Encontrei a origem da imagem que usei como referência para o slime, o olho com chamas e o boss: uma fan art em pixel art de bosses do Terraria (King Slime, Eye of Cthulhu e Skeletron), do utilizador Cepolla no Reddit (r/Terraria e r/PixelArt). Fiz a pesquisa inversa da imagem no Google.
 - Acrescentei a referência ao `CREDITS.md`. Os sprites do jogo foram desenhados por mim; a imagem original não está no projeto.
 
-### Sessão 9 — retoques no cenário
+## Sessão 10 — 4 de dezembro de 2026
+
+### Retoques no cenário
 **Atividades realizadas:**
 - Abri o `tiles.png` no Piskel e retoquei-o à mão: tirei a terra das paredes do nível 1 (ficam só árvores, que gostei mais) e retoquei as copas, as rochas e algumas plantas.
 - Como deixou de haver tiles de terra, as paredes do nível 1 passaram a ter 6 variações vistas de cima e 5 vistas de frente (`n` em `TILES`, no `config.js`); com 8, o jogo escolhia frames vazios e apareciam buracos nas paredes.
@@ -342,7 +346,7 @@
 - Finalidade: comparar a folha retocada com a anterior, ajustar o número de variações e testar.
 - O que alterei/validei: os retoques no Piskel foram feitos por mim.
 
-### Sessão 9 (continuação) — hitboxes à medida dos desenhos
+### Sessão 10 (continuação) — hitboxes à medida dos desenhos
 **Atividades realizadas:**
 - Achei que algumas hitboxes não encaixavam bem. Liguei o modo de depuração do Arcade (`drawDebug`) para ver todas as caixas por cima dos sprites e comparei-as com o tamanho real de cada desenho.
 - Dano no Calan: a hitbox do Calan só tem os pés (12x8), para bater nas paredes e nas pedras. Como o dano também usava essa caixa, uma bola de fogo podia passar pela cabeça sem acertar. Agora o dano usa uma zona do corpo inteiro (12x22, `zonaCorpo()` no `Calan.js`), verificada em cada frame em `verificarDanoCalan()` na `GameScene`, com `overlapRect` como no golpe.
@@ -356,7 +360,7 @@
 - Finalidade: medir os desenhos, propor os tamanhos novos das hitboxes, alterar o código e testar.
 - O que alterei/validei: fui eu que notei que as hitboxes não encaixavam e pedi a correção.
 
-### Sessão 9 (continuação) — mais feedback ao jogador
+### Sessão 10 (continuação) — mais feedback ao jogador
 **Atividades realizadas:**
 - Vida dos inimigos (ideia de um colega): depois do primeiro golpe, cada inimigo mostra por cima da cabeça um quadradinho por cada ponto de vida (vermelho = vida que tem, escuro = vida perdida). Está em `desenharBarra()` no `Inimigo.js`; cada inimigo define a altura da barra (`alturaBarra`) conforme o desenho.
 - Golpe com mais peso: quando um golpe acerta, a física pára 60 ms (`pausaImpacto()` na `GameScene`, a técnica chamada "hit-stop").
@@ -370,7 +374,7 @@
 - Finalidade: sugerir formas de dar mais feedback ao jogador, implementar as escolhidas e testar.
 - O que alterei/validei: a barra de vida dos inimigos foi ideia de um colega; escolhi as ideias a usar e pedi que o código ficasse simples.
 
-### Sessão 9 (continuação) — música de fundo
+### Sessão 10 (continuação) — música de fundo
 **Objetivo:** pôr a música de fundo prometida no relatório inicial (faltava; só havia efeitos sonoros).
 **Atividades realizadas:**
 - Uma música para cada parte do jogo: nível 1 (ré dórico, 120 bpm, de aventura), nível 2 (lá menor, 84 bpm, sombria, com arpejos e pingos de água) e boss (mi menor, 152 bpm, rápida).
@@ -392,7 +396,7 @@
 - Finalidade: compor as três músicas, escrever o script que as gera e ligá-las ao jogo.
 - O que alterei/validei: decidi não usar as músicas de Ocarina of Time e optar por música original.
 
-### Sessão 9 (continuação) — paleta de cada variante do boss
+### Sessão 10 (continuação) — paleta de cada variante do boss
 **Objetivo:** cumprir o que o relatório inicial promete: as variantes do boss têm o mesmo sprite, mas paleta e padrões de ataque diferentes (os padrões e a arena já mudavam; a cor era igual).
 **Atividades realizadas:**
 - Cada variante tem uma `cor` no `BOSS` do `config.js`: o Tanque fica cor de ferrugem e o Ágil azul gelo. O `Boss.js` aplica-a com `setTint` à caveira e às duas mãos.
@@ -412,7 +416,7 @@
 - Finalidade: escolher as cores, alterar o código e testar as duas variantes.
 - O que alterei/validei: pedi que se cumprisse o que estava no relatório inicial.
 
-### Sessão 9 (continuação) — boss mais difícil
+### Sessão 10 (continuação) — boss mais difícil
 **Objetivo:** o boss estava muito fácil (testei-o com o atalho `?boss=`).
 **Atividades realizadas:**
 - Medi a dificuldade antes e depois com um teste automático: o Calan corre de um lado para o outro durante 25 s, sem atacar, e conto os corações perdidos (4 sementes por variante).
@@ -436,7 +440,7 @@
 - Finalidade: medir a dificuldade, encontrar o problema das plataformas, ajustar os valores e testar.
 - O que alterei/validei: achei o boss demasiado fácil e pedi que ficasse mais difícil.
 
-### Sessão 9 (continuação) — pré-carregamento, opções de som e "Como jogar"
+### Sessão 10 (continuação) — pré-carregamento, opções de som e "Como jogar"
 **Objetivo:** juntar os extras previstos no relatório inicial (barra de pré-carregamento e opções de volume) e um ecrã com o que faz cada tecla.
 **Atividades realizadas:**
 - Barra de pré-carregamento na `BootScene`: o evento `progress` do loader (0 a 1) estica a barra e mostra a percentagem. Com as músicas (~3,5 MB) o carregamento já se nota, sobretudo no Render.
@@ -457,7 +461,7 @@
 - Finalidade: implementar a barra de pré-carregamento, os ecrãs de opções e de controlos e testar.
 - O que alterei/validei: pedi as opções de som (silenciar e mudar os volumes) e o ecrã com o que faz cada tecla.
 
-### Sessão 9 (continuação) — pausa e dificuldade
+### Sessão 10 (continuação) — pausa e dificuldade
 **Objetivo:** pausa durante o jogo e escolha da dificuldade (a configuração da dificuldade é um dos exemplos de "Outros requisitos" do enunciado).
 **Atividades realizadas:**
 - Pausa com a tecla P (`alternarPausa()` no `HUDScene.js`). O HUD é a única cena que continua a correr, por isso é ele que faz `scene.pause()` à cena de jogo (salas ou boss) e mostra "Pausa" por cima. `scene.pause()` pára o update, a física, os temporizadores e as animações dessa cena; o som também fica em pausa.
@@ -481,7 +485,7 @@
 - Finalidade: implementar a pausa e a dificuldade e testar.
 - O que alterei/validei: escolhi acrescentar a pausa e a dificuldade.
 
-### Sessão 9 (continuação) — polimento do código
+### Sessão 10 (continuação) — polimento do código
 **Objetivo:** antes da entrega, rever o código todo: tirar o que já não é usado, simplificar o que estava repetido e confirmar que todas as funções estão comentadas.
 **Atividades realizadas:**
 - Removido o que já não era usado: o tipo de parede `muro_terra` (o nível 1 usa `lados`, um tile para cada parede), o `nome` das armas, o `tipo` guardado em cada inimigo, o parâmetro `aoAcabar` de `Boss.entrar()` e o parâmetro `vitoria` de `fimDeJogo()` na `GameScene` (nas salas só se perde; a vitória é na `BossScene`).
