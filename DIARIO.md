@@ -502,6 +502,10 @@
 - Finalidade: rever o código, remover o que não era usado, juntar o código repetido do ESC e testar.
 - O que alterei/validei: pedi o polimento do código antes da entrega.
 
+### Sessão 10 (continuação) — teste no telemóvel
+**Testes:**
+- Testei a versão final no meu telemóvel: está tudo a funcionar.
+
 ---
 
 # Declaração de utilização de IA
@@ -533,4 +537,4 @@
 - Decidi a ordem do trabalho: geração procedimental e combate primeiro, boss depois.
 - Pedi a versão para telemóvel (comandos táteis só em ecrãs táteis) e testei-a no meu telemóvel, onde encontrei o bug das paredes.
 
-**Compreensão do código:** todo o código entregue é considerado meu para efeitos de avaliação. <preencher: confirmar que percebeste as partes principais, por exemplo o gerador de níveis e o orçamento, e que as consegues explicar e modificar na defesa>
+**Compreensão do código:** todo o código entregue é considerado meu para efeitos de avaliação. Percebo as partes principais, como o gerador de níveis e o orçamento de dificuldade, e consigo explicá-las e modificá-las na defesa.
