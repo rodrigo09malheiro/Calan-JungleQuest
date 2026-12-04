@@ -65,6 +65,10 @@ tesouro do nível 1, que é opcional (fica num beco sem saída). Com a espada, o
 alcance e tira 2 de dano. O guardião adapta-se: com a espada tem o dobro da vida.
 Os valores das duas armas estão em `ARMAS`, no `src/config.js`.
 
+## Guardião (boss)
+- Duas variantes com o mesmo sprite: **Tanque** (cor de ferrugem, prefere esmagar com as mãos) e **Ágil** (azul gelo, prefere lançar feitiços). A cor de cada uma está em `cor`, no `BOSS` do `src/config.js`.
+- A variante é escolhida pelo desempenho nos níveis 1 e 2 (`Metricas.js`), e o fator (0,8 a 1,5) ajusta a vida, a velocidade e a frequência dos ataques.
+
 ## Atalhos de teste
 - `index.html?boss=tanque` ou `index.html?boss=agil` — começa logo na luta com o boss, com essa variante e fator 1.
 - `index.html?boss=1` — começa no boss e deixa as métricas escolherem a variante.

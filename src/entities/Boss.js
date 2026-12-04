@@ -37,6 +37,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     this.body.setAllowGravity(false);       // flutua: a gravidade da arena não o afeta
     this.body.setSize(28, 32).setOffset(18, 18);
     this.setDepth(50);
+    this.setTint(variante.cor);             // cada variante tem a sua paleta (mesmo sprite)
 
     this.v = variante;                      // regras da variante (BOSS.tanque ou BOSS.agil)
     this.fator = fator;
@@ -59,6 +60,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
       const mao = scene.physics.add.sprite(x + lado * MAO_X, y + MAO_Y, 'boss', F.mao);
       mao.body.setAllowGravity(false);
       mao.setDepth(60);
+      mao.setTint(variante.cor);            // as mãos com a mesma cor da caveira
       mao.lado = lado;
       mao.livre = false;                    // true enquanto está a atacar (não segue a caveira)
       mao.perigosa = false;                 // true enquanto magoa o Calan
@@ -269,8 +271,11 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     this.vida -= dano;
     this.invulneravelAte = agora + 250;
     this.scene.sons.tocar('acerto');
-    this.setTint(0xff6060);
-    this.scene.time.delayedCall(120, () => { if (!this.morto) this.clearTint(); });
+    // Pisca a branco (como os inimigos) e volta à cor da variante.
+    this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
+    this.scene.time.delayedCall(120, () => {
+      if (!this.morto) this.setTint(this.v.cor).setTintMode(Phaser.TintModes.MULTIPLY);
+    });
 
     // Abaixo de metade da vida: fúria. A cara ferida passa a ser a cara de repouso.
     if (!this.furia && this.vida <= this.vidaMax / 2) {

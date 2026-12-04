@@ -152,6 +152,7 @@ export const CHAO_Y = 11;           // linha de tiles onde começa o chão da ar
 export const BOSS = {
   tanque: {
     nome: 'TANQUE',
+    cor: 0xffb070,                  // paleta: osso cor de ferrugem (tinta multiplicada no sprite)
     vida: 14,                       // golpes para o derrotar (antes do fator)
     pausa: 1700,                    // ms entre ataques (dividido pelo fator)
     velTiro: 90,                    // velocidade dos feitiços (multiplicada pelo fator)
@@ -164,6 +165,7 @@ export const BOSS = {
   },
   agil: {
     nome: 'ÁGIL',
+    cor: 0x7fa6ff,                  // paleta: osso azul gelo
     vida: 10,
     pausa: 1100,
     velTiro: 125,
