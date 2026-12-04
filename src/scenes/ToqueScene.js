@@ -70,8 +70,9 @@ export default class ToqueScene extends Phaser.Scene {
   }
 
   // O botão SALTAR só faz falta na luta com o boss (vista lateral).
+  // Quem sabe qual é a cena de jogo aberta é o HUD (cenaDeJogo()).
   emLuta() {
-    return this.scene.isActive('Boss') || this.scene.isPaused('Boss');
+    return this.scene.get('HUD').cenaDeJogo() === 'Boss';
   }
 
   // Um dedo tocou no ecrã: MENU, PAUSA, um botão redondo ou o joystick.

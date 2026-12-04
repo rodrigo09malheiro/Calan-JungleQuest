@@ -78,7 +78,7 @@ export const NIVEIS = [
     cenario: {
       chao: 'relva', porta: 'porta_madeira',
       lados: { cima: 20, baixo: 18, esq: 16, dir: 17, canto: 19 },
-      rochas: [48, 49], plantas: 0.07,
+      rochas: [48, 49], plantas: 0.07,   // rochas = obstáculos: troncos cortados
     },
   },
   {
@@ -93,7 +93,7 @@ export const NIVEIS = [
     vidaInimigos: 1.5,              // slime 2 -> 3, olho 3 -> 5 (arredonda para cima)
     // Paredes de tijolo azul-acinzentado (muro: uma variação ao acaso em cada tile)
     // e portões pesados, com cintas de ferro.
-    cenario: { chao: 'tijolo', muro: 'muro_pedra', porta: 'porta_pesada', rochas: [50, 51], plantas: 0.02 },
+    cenario: { chao: 'tijolo', muro: 'muro_pedra', porta: 'porta_pesada', rochas: [50, 51], plantas: 0.02 },   // obstáculos: pilares em ruínas
   },
 ];
 
@@ -122,9 +122,10 @@ export const CORACAO = {
   pontosSeCheio: 50,
 };
 
-// Tileset do cenário (assets/cenario/tiles.png). O chão, as rochas e as plantas vêm do pack
+// Tileset do cenário (assets/cenario/tiles.png). O chão e as plantas vêm do pack
 // Pixel Crawler (ferramentas/montar_tileset.py); as paredes e os portões foram gerados por
-// código (ferramentas/gerar_cenario.py) e a folha foi depois retocada à mão no Piskel.
+// código (ferramentas/gerar_cenario.py) e a folha foi depois retocada à mão no Piskel,
+// onde também foram desenhados os obstáculos (troncos e pilares, frames 48 a 51).
 // Cada linha da folha tem 8 tiles de 16x16; n = quantas variações existem nessa linha.
 // Para cada tipo: o primeiro frame e quantas variações há.
 export const TILES = {

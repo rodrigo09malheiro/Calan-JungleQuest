@@ -502,6 +502,27 @@
 - Finalidade: rever o código, remover o que não era usado, juntar o código repetido do ESC e testar.
 - O que alterei/validei: pedi o polimento do código antes da entrega.
 
+### Sessão 10 (continuação) — escadas retocadas
+**Atividades realizadas:**
+- Retoquei as escadas no Piskel (`escadav2.piskel`) e passei a imagem para `assets/cenario/escada.png`. O tamanho continua 32x32, por isso o código não mudou (só os comentários).
+- Testado nos dois níveis: as escadas aparecem no centro da sala de saída e, ao pisá-las, o Calan passa ao nível 2 e depois ao boss.
+
+### Sessão 10 (continuação) — obstáculos novos
+**Atividades realizadas:**
+- Nova versão do `tiles.png` feita no Piskel (`tilesv2.piskel` e depois `tilesv3.piskel`, com um pilar retocado): desenhei troncos cortados para o nível 1 e pilares em ruínas para o nível 2, no lugar das rochas do pack (frames 48 a 51). O resto da folha ficou igual, por isso os frames no `config.js` não mudaram.
+- Os desenhos novos ocupam o tile até ao fundo, por isso o corpo de colisão dos obstáculos passou a ser a base do desenho (14x10, encostada ao fundo do tile, na `GameScene`). Assim o Calan continua a poder passar "por trás" da parte de cima.
+
+**Testes:**
+- O Calan a andar contra um obstáculo, por cima e por baixo, nos dois níveis: por cima fica atrás do desenho e pára na base; por baixo pára à frente da base.
+
+### Sessão 10 (continuação) — menos código repetido
+**Atividades realizadas:**
+- Novo `src/sistemas/Ecra.js` com duas funções que estavam repetidas na `GameScene` e na `BossScene`: `prepararCamara()` (zoom, viewport por baixo do HUD, centrar e fade) e `textoFlutuante()` (o "+100" que sobe e desaparece). O texto "Guardião derrotado!" fica mais tempo no ecrã (parâmetro `duracao`).
+- A `ToqueScene` deixou de ter a sua própria forma de saber se a luta com o boss está aberta: pergunta ao HUD (`cenaDeJogo()`), como já fazia para a pausa e o menu.
+
+**Testes:**
+- Botão SALTAR só aparece no boss (também em pausa); texto flutuante no boss e nas salas; ESC, pausa e MENU tátil; partida completa com o bot.
+
 ### Sessão 10 (continuação) — teste no telemóvel
 **Testes:**
 - Testei a versão final no meu telemóvel: está tudo a funcionar.

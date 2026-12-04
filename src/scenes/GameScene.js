@@ -1,9 +1,10 @@
-import { TILE, SCALE, SALA_LARGURA, SALA_ALTURA, HUD_ALTURA, ECRA_LARGURA, PORTAS, OPOSTA, VIDA_CALAN, TILES, CENTRO_CALAN, BAUS_EXTRA, ICONE_MOEDA, CORACAO } from '../config.js';
+import { TILE, SALA_LARGURA, SALA_ALTURA, PORTAS, OPOSTA, VIDA_CALAN, TILES, CENTRO_CALAN, BAUS_EXTRA, ICONE_MOEDA, CORACAO } from '../config.js';
 import Aleatorio from '../sistemas/Aleatorio.js';
 import Calan from '../entities/Calan.js';
 import Slime from '../entities/Slime.js';
 import Olho from '../entities/Olho.js';
 import Sons from '../sistemas/Sons.js';
+import { prepararCamara, textoFlutuante } from '../sistemas/Ecra.js';
 
 const CLASSES_INIMIGO = { slime: Slime, olho: Olho };
 
@@ -66,12 +67,8 @@ export default class GameScene extends Phaser.Scene {
       this.events.off('olho-dispara', this.disparar, this);
     });
 
-    // Câmara: zoom inteiro (pixel art nítida), por baixo da faixa do HUD.
-    const cam = this.cameras.main;
-    cam.setViewport(0, HUD_ALTURA, ECRA_LARGURA, SALA_ALTURA * TILE * SCALE);
-    cam.setZoom(SCALE);
-    cam.centerOn((SALA_LARGURA * TILE) / 2, (SALA_ALTURA * TILE) / 2);
-    cam.fadeIn(150);
+    // Câmara: zoom inteiro (pixel art nítida), por baixo da faixa do HUD (Ecra.js).
+    prepararCamara(this, 150);
 
     // O HUD é uma cena à parte, por cima desta, sem zoom. Também trata das teclas P, M e ESC.
     if (!this.scene.isActive('HUD')) this.scene.launch('HUD');
@@ -103,11 +100,12 @@ export default class GameScene extends Phaser.Scene {
         }
         this.add.image(x, y, 'tiles', variacao(cen.chao)).setDepth(-1000);
         if (t === 2) {
-          // Pedra: uma rocha do nível, ordenada pela base (o Calan pode passar "por trás").
+          // Obstáculo (tronco no nível 1, pilar em ruínas no nível 2), ordenado pela base:
+          // o Calan pode passar "por trás" da parte de cima.
           const pedra = this.paredes.create(x, y, 'tiles', rng.escolher(cen.rochas));
           pedra.setDepth(y + TILE / 2);
-          // O desenho da rocha não enche o tile todo: o corpo fica só onde está a rocha (14x11).
-          pedra.body.setSize(14, 11, false).setOffset(1, 3);
+          // O corpo é só a base do desenho (14x10, encostada ao fundo do tile), como os pés do Calan.
+          pedra.body.setSize(14, 10, false).setOffset(1, 6);
         } else if (rng.chance(cen.plantas)) {
           // Decoração sem colisão: ervas e flores pelo chão.
           this.add.image(x, y, 'tiles', variacao('planta')).setDepth(-900);
@@ -327,7 +325,7 @@ export default class GameScene extends Phaser.Scene {
     this.sons.tocar('inimigo_morre');
     this.partida.somarPontos(inimigo.pontos);
     this.partida.metricas.inimigoDerrotado();
-    this.textoFlutuante(inimigo.x, inimigo.y - 20, `+${inimigo.pontos}`, '#ffe08a');
+    textoFlutuante(this, inimigo.x, inimigo.y - 20, `+${inimigo.pontos}`, '#ffe08a');
     // Às vezes deixa um coração (menos vezes se o Calan já tiver a espada).
     const chance = this.partida.temEspada ? CORACAO.chanceComEspada : CORACAO.chanceSemEspada;
     if (this.partida.rngJogo.chance(chance)) this.deixarCoracao(inimigo.x, inimigo.y);
@@ -347,7 +345,7 @@ export default class GameScene extends Phaser.Scene {
     const bonus = bonusTempo + bonusVida;
     if (bonus > 0) {
       this.partida.somarPontos(bonus);
-      this.textoFlutuante(CENTRO_X, CENTRO_Y - 30, `Sala limpa! +${bonus}`, '#9fffa8');
+      textoFlutuante(this, CENTRO_X, CENTRO_Y - 30, `Sala limpa! +${bonus}`, '#9fffa8');
     }
 
     this.time.delayedCall(250, () => {
@@ -376,19 +374,19 @@ export default class GameScene extends Phaser.Scene {
     if (this.sala.tipo === 'tesouro') {
       this.partida.somarPontos(500);
       this.curar(1);
-      this.textoFlutuante(CENTRO_X, CENTRO_Y - 24, 'Tesouro! +500', '#ffd34d');
+      textoFlutuante(this, CENTRO_X, CENTRO_Y - 24, 'Tesouro! +500', '#ffd34d');
       if (this.partida.nivel === 0 && !this.partida.temEspada) this.encontrarEspada();
       else this.mostrarItem('itens', ICONE_MOEDA);
     } else {
       const c = BAUS_EXTRA.conteudos[this.sala.bauExtra];
       if (c.pontos) {
         this.partida.somarPontos(c.pontos);
-        this.textoFlutuante(CENTRO_X, CENTRO_Y - 24, `+${c.pontos}`, '#ffd34d');
+        textoFlutuante(this, CENTRO_X, CENTRO_Y - 24, `+${c.pontos}`, '#ffd34d');
       }
       if (c.vida) {
         // Com a vida cheia, a poção vale pontos em vez de se perder.
         const curou = this.curar(c.vida);
-        this.textoFlutuante(CENTRO_X, CENTRO_Y - 24, curou ? `+${c.vida} vida` : '+100', curou ? '#9fffa8' : '#ffd34d');
+        textoFlutuante(this, CENTRO_X, CENTRO_Y - 24, curou ? `+${c.vida} vida` : '+100', curou ? '#9fffa8' : '#ffd34d');
         if (!curou) this.partida.somarPontos(100);
       }
       this.mostrarItem('itens', c.icone);
@@ -420,10 +418,10 @@ export default class GameScene extends Phaser.Scene {
     this.removerCoracao(coracao);
     this.sons.tocar('tesouro');
     if (this.curar(1)) {
-      this.textoFlutuante(this.calan.x, this.calan.y - 30, '+1 vida', '#9fffa8');
+      textoFlutuante(this, this.calan.x, this.calan.y - 30, '+1 vida', '#9fffa8');
     } else {
       this.partida.somarPontos(CORACAO.pontosSeCheio);
-      this.textoFlutuante(this.calan.x, this.calan.y - 30, `+${CORACAO.pontosSeCheio}`, '#ffd34d');
+      textoFlutuante(this, this.calan.x, this.calan.y - 30, `+${CORACAO.pontosSeCheio}`, '#ffd34d');
     }
   }
 
@@ -508,13 +506,6 @@ export default class GameScene extends Phaser.Scene {
       this.scene.stop('HUD');
       this.scene.start('GameOver', { vitoria: false });
     });
-  }
-
-  // Texto pequeno que sobe e desaparece (ex.: "+100" quando um inimigo morre).
-  textoFlutuante(x, y, texto, cor) {
-    const t = this.add.text(x, y, texto, { fontFamily: 'monospace', fontSize: '8px', color: cor, stroke: '#000', strokeThickness: 2 })
-      .setOrigin(0.5).setDepth(5000).setResolution(SCALE);
-    this.tweens.add({ targets: t, y: y - 12, alpha: 0, duration: 900, delay: 300, onComplete: () => t.destroy() });
   }
 
   // Ciclo de jogo: o Phaser chama update() a cada frame (~60 vezes por segundo).

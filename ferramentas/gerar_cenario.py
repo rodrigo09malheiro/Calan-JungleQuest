@@ -14,6 +14,7 @@
 #   57    porta_madeira nível 1, portão de tábuas
 #   58    porta_pesada  nível 2, portão de madeira escura com cintas de ferro
 # e cria assets/cenario/escada.png (32x32): escadaria de pedra a descer para o escuro.
+# Atenção: o escada.png foi depois retocado à mão no Piskel; correr o script outra vez apaga esses retoques.
 #
 # Tudo usa um gerador com semente fixa: correr o script duas vezes dá as mesmas imagens.
 #

@@ -1,10 +1,11 @@
 import {
-  TILE, SCALE, SALA_LARGURA, SALA_ALTURA, HUD_ALTURA, ECRA_LARGURA,
+  TILE, SALA_LARGURA, SALA_ALTURA,
   VIDA_CALAN, TILES_CRIPTA, GRAVIDADE, CHAO_Y, BOSS, CENTRO_CALAN,
 } from '../config.js';
 import Aleatorio from '../sistemas/Aleatorio.js';
 import GeradorArena from '../sistemas/GeradorArena.js';
 import Sons from '../sistemas/Sons.js';
+import { prepararCamara, textoFlutuante } from '../sistemas/Ecra.js';
 import CalanLateral from '../entities/CalanLateral.js';
 import Boss, { FRAMES_BOSS } from '../entities/Boss.js';
 
@@ -53,12 +54,8 @@ export default class BossScene extends Phaser.Scene {
     // Estado do boss lido pelo HUD (nome, vida, barra).
     p.boss = { nome: this.variante.nome, fator, vida: this.boss.vida, vidaMax: this.boss.vidaMax };
 
-    // Câmara igual à das salas: zoom inteiro, por baixo do HUD.
-    const cam = this.cameras.main;
-    cam.setViewport(0, HUD_ALTURA, ECRA_LARGURA, SALA_ALTURA * TILE * SCALE);
-    cam.setZoom(SCALE);
-    cam.centerOn((SALA_LARGURA * TILE) / 2, (SALA_ALTURA * TILE) / 2);
-    cam.fadeIn(500);
+    // Câmara igual à das salas (Ecra.js), com um fade mais lento na entrada.
+    prepararCamara(this, 500);
     if (!this.scene.isActive('HUD')) this.scene.launch('HUD');
 
     // Apresentação: mensagem da dificuldade adaptativa enquanto o guardião desce.
@@ -174,7 +171,7 @@ export default class BossScene extends Phaser.Scene {
       if (corpos.some((c) => c.gameObject === this.boss) && this.boss.levarDano(arma.dano)) {
         acertou = true;
         this.partida.somarPontos(50);
-        this.textoFlutuante(this.boss.x, this.boss.y - 28, '+50', '#ffe08a');
+        textoFlutuante(this, this.boss.x, this.boss.y - 28, '+50', '#ffe08a');
       }
     };
     verificar();
@@ -247,7 +244,7 @@ export default class BossScene extends Phaser.Scene {
     this.feiticos.clear(true, true);
     this.sons.pararMusica();   // silêncio para se ouvir a fanfarra de vitória
     this.sons.tocar('vitoria');
-    this.textoFlutuante(this.boss.x, this.boss.y, `Guardião derrotado! +${bonus}`, '#9fffa8');
+    textoFlutuante(this, this.boss.x, this.boss.y, `Guardião derrotado! +${bonus}`, '#9fffa8', 1500);   // fica mais tempo: é o fim da luta
     this.time.delayedCall(2500, () => this.terminar(true));
   }
 
@@ -260,13 +257,6 @@ export default class BossScene extends Phaser.Scene {
       this.scene.stop('HUD');
       this.scene.start('GameOver', { vitoria });
     });
-  }
-
-  // Texto pequeno que sobe e desaparece (pontos por golpe, guardião derrotado).
-  textoFlutuante(x, y, texto, cor) {
-    const t = this.add.text(x, y, texto, { fontFamily: 'monospace', fontSize: '8px', color: cor, stroke: '#000', strokeThickness: 2 })
-      .setOrigin(0.5).setDepth(5000).setResolution(SCALE);
-    this.tweens.add({ targets: t, y: y - 14, alpha: 0, duration: 1100, delay: 400, onComplete: () => t.destroy() });
   }
 
   // Ciclo de jogo: Calan, guardião, feitiços e valores para o HUD.

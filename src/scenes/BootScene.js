@@ -27,7 +27,7 @@ export default class BootScene extends Phaser.Scene {
     // Cenário: tileset montado a partir do pack Pixel Crawler (ver CREDITS.md).
     this.load.spritesheet('tiles', asset('cenario/tiles.png'), { frameWidth: 16, frameHeight: 16 });
     this.load.spritesheet('cripta', asset('cenario/cripta.png'), { frameWidth: 16, frameHeight: 16 });
-    // Escadas para o nível seguinte (32x32, geradas por ferramentas/gerar_cenario.py).
+    // Escadas para o nível seguinte (32x32): geradas por ferramentas/gerar_cenario.py e retocadas no Piskel.
     this.load.image('escada', asset('cenario/escada.png'));
     // Ícones dos baús: 0 moeda, 1 poção (do pack Pixel Crawler).
     this.load.spritesheet('itens', asset('cenario/itens.png'), { frameWidth: 16, frameHeight: 16 });
