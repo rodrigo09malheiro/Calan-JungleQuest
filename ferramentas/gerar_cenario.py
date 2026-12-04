@@ -1,7 +1,9 @@
 # Gera por código (pixel art) as paredes, os portões e as escadas das salas.
 #
 # ATENÇÃO: depois de gerado, o assets/cenario/tiles.png foi retocado à mão no Piskel
-# (paredes do nível 1 só com árvores, rochas e plantas retocadas). Correr este script outra vez
+# (paredes do nível 1 só com árvores, rochas e plantas retocadas).
+# Na versão final também foram tiradas as paredes vistas de frente (frames 24-31 e 40-47):
+# todas as paredes passaram a ser vistas de cima. Correr este script outra vez
 # apaga esses retoques; serve como registo de como os tiles foram criados.
 # Corre DEPOIS do montar_tileset.py: abre assets/cenario/tiles.png e substitui estes frames
 # (a ordem tem de bater com TILES em src/config.js):

@@ -335,6 +335,7 @@
 - Como deixou de haver tiles de terra, as paredes do nível 1 passaram a ter 6 variações vistas de cima e 5 vistas de frente (`n` em `TILES`, no `config.js`); com 8, o jogo escolhia frames vazios e apareciam buracos nas paredes.
 - Deixei um aviso nos scripts `montar_tileset.py` e `gerar_cenario.py`: correr os scripts outra vez apaga os retoques feitos à mão.
 - Segunda versão da folha: desenhei um tile de copa para cada parede, com relva só no lado virado para o chão (esquerda, direita, de baixo e um para os cantos). No `config.js` o nível 1 ganhou `lados` com o frame de cada parede, e a `GameScene` (`paredeDeCima`) escolhe o tile pela posição em vez de ao acaso. O nível 2 continua com variações ao acaso.
+- Terceira versão da folha: tirei as paredes vistas de frente (troncos no nível 1 e tijolo com musgo no nível 2) e desenhei uma copa com relva em baixo para a parede de cima. Agora todas as paredes são vistas de cima: no nível 1 cada parede e os cantos têm o seu tile (`frameParede` na `GameScene`); no nível 2 a parede de cima usa o mesmo tijolo das outras.
 
 ### Uso de IA
 - Ferramenta: Claude (Anthropic), através do Claude Code.

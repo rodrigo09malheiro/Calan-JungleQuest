@@ -64,11 +64,11 @@ export const NIVEIS = [
     vidaInimigos: 1,                // multiplicador da vida dos inimigos
     // Cenário: frames de assets/cenario/tiles.png (ver TILES abaixo).
     // Paredes de árvores e portões de tábuas.
-    // lados: cada parede vista de cima tem o seu tile, com a relva desenhada do lado do chão
-    //   (esq = parede da esquerda, dir = da direita, baixo = de baixo, canto = cantos de baixo).
+    // lados: cada parede tem o seu tile, com a relva desenhada do lado do chão
+    //   (cima, baixo, esq e dir = as quatro paredes; canto = os quatro cantos).
     cenario: {
-      chao: 'relva', muro: 'muro_terra', base: 'base_terra', porta: 'porta_madeira',
-      lados: { esq: 16, dir: 17, baixo: 18, canto: 19 },
+      chao: 'relva', muro: 'muro_terra', porta: 'porta_madeira',
+      lados: { cima: 20, baixo: 18, esq: 16, dir: 17, canto: 19 },
       rochas: [48, 49], plantas: 0.07,
     },
   },
@@ -82,7 +82,7 @@ export const NIVEIS = [
     velocidade: 1.2,
     vidaInimigos: 1.5,              // slime 2 -> 3, olho 3 -> 5 (arredonda para cima)
     // Paredes de tijolo azul-acinzentado e portões pesados, com cintas de ferro.
-    cenario: { chao: 'tijolo', muro: 'muro_pedra', base: 'base_pedra', porta: 'porta_pesada', rochas: [50, 51], plantas: 0.02 },
+    cenario: { chao: 'tijolo', muro: 'muro_pedra', porta: 'porta_pesada', rochas: [50, 51], plantas: 0.02 },
   },
 ];
 
@@ -119,10 +119,8 @@ export const CORACAO = {
 export const TILES = {
   relva:      { inicio: 0, n: 8 },
   tijolo:     { inicio: 8, n: 8 },
-  muro_terra: { inicio: 16, n: 4 },   // copas de árvores vistas de cima (um tile por lado, ver lados)
-  base_terra: { inicio: 24, n: 5 },   // parede de cima vista de frente: troncos, relva na base
+  muro_terra: { inicio: 16, n: 5 },   // copas de árvores vistas de cima (um tile por lado, ver lados)
   muro_pedra: { inicio: 32, n: 8 },   // tijolo azul-acinzentado visto de cima
-  base_pedra: { inicio: 40, n: 8 },   // tijolo visto de frente, com musgo na base
   porta_madeira: { inicio: 57, n: 1 },  // portão do nível 1
   porta_pesada:  { inicio: 58, n: 1 },  // portão do nível 2
   planta:     { inicio: 64, n: 8 },
