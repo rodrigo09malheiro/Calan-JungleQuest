@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<title>Calan: Jungle Quest — Relatório final</title>
+<style>
+  @page { size: A4; margin: 2cm 2cm 2cm 2cm; }
+  body { font-family: Arial, Helvetica, sans-serif; font-size: 10.5pt; line-height: 1.38; color: #222; margin: 0; }
+  h1 { color: #1e5631; font-size: 17pt; margin: 0 0 8pt; }
+  h2 { color: #1e5631; font-size: 13.5pt; margin: 16pt 0 6pt; border-bottom: 1.5px solid #1e5631; padding-bottom: 2pt; }
+  h3 { color: #2e7d32; font-size: 11pt; margin: 11pt 0 4pt; }
+  p { margin: 0 0 6pt; text-align: justify; }
+  ul, ol { margin: 0 0 6pt; padding-left: 18pt; }
+  li { margin-bottom: 2pt; }
+  code { font-family: Consolas, monospace; font-size: 9.2pt; background: #eef3ee; padding: 0 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 4pt 0 8pt; font-size: 9.4pt; }
+  th { background: #1e5631; color: #fff; text-align: left; padding: 4pt 5pt; }
+  td { border: 1px solid #c8d6c8; padding: 3pt 5pt; vertical-align: top; }
+  tr:nth-child(even) td { background: #f4f8f4; }
+  .figuras { display: flex; gap: 6pt; margin: 6pt 0 2pt; }
+  .figuras img { width: 33%; border: 1px solid #999; }
+  .legenda { font-size: 8.8pt; color: #555; text-align: center; margin-bottom: 8pt; }
+  .quebra { page-break-before: always; }
+  .evitar { page-break-inside: avoid; }
+
+  /* Capa */
+  .capa { height: 25.5cm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .capa .topo { font-size: 11pt; color: #1e5631; font-weight: bold; }
+  .capa .titulo { font-size: 30pt; color: #1e5631; font-weight: bold; margin-top: 5cm; }
+  .capa .sub { font-size: 14pt; color: #444; margin-top: 8pt; }
+  .capa .dados { font-size: 11pt; line-height: 1.8; }
+
+  /* Anexo (diário convertido do DIARIO.md) */
+  .anexo { font-size: 9pt; line-height: 1.3; }
+  .anexo h1 { font-size: 13pt; margin-top: 12pt; }
+  .anexo h2 { font-size: 11pt; margin-top: 12pt; }
+  .anexo h3 { font-size: 10pt; margin-top: 8pt; }
+  .anexo table { font-size: 8.5pt; }
+</style>
+</head>
+<body>
+
+<!-- ===================== CAPA ===================== -->
+<div class="capa">
+  <div class="topo">Instituto Politécnico de Viana do Castelo · Engenharia da Computação Gráfica e Multimédia</div>
+  <div>
+    <div class="titulo">Calan: Jungle Quest</div>
+    <div class="sub">Relatório final — Sistemas Multimédia (2026/27)</div>
+    <div class="sub">Tema: Geração procedimental de mundos e desafios</div>
+  </div>
+  <div class="dados">
+    Aluno: Rodrigo Fernandes Malheiro (n.º 33103)<br>
+    Repositório: https://github.com/rodrigo09malheiro/Calan-JungleQuest<br>
+    Dezembro de 2026
+  </div>
+</div>
+
+<!-- ===================== CORPO (máx. 6 páginas) ===================== -->
+<div class="quebra corpo">
+
+<h2>1. Objetivo e descrição sumária</h2>
+<p>O <b>Calan: Jungle Quest</b> é um jogo 2D em pixel art feito com <b>Phaser 4</b>, só com HTML e módulos JavaScript (sem ferramentas de build). O jogador controla o Calan, um explorador que atravessa dois níveis de ruínas — <i>Selva em ruínas</i> e <i>Cavernas e criptas</i> — e no fim enfrenta o Guardião, um boss que se adapta à forma como se jogou.</p>
+<p>O tema sorteado foi a <b>geração procedimental de mundos e desafios</b>. Por isso, as salas, os obstáculos, os inimigos e a arena do boss são gerados de novo em cada partida, a partir de uma <b>semente</b>: a mesma semente (<code>index.html?seed=2025</code>) dá sempre a mesma partida, o que ajuda a testar e a comparar. O jogo tem duas vistas: <b>de cima</b> nos níveis (salas ligadas por portas, que fecham até a sala ficar limpa) e <b>lateral</b>, com gravidade e plataformas, na luta com o boss. Corre no PC (teclado) e no telemóvel (comandos táteis).</p>
+
+<div class="figuras">
+  <img src="img/menu.png" alt="Menu"><img src="img/nivel1.png" alt="Nível 1"><img src="img/nivel2.png" alt="Nível 2">
+</div>
+<div class="legenda">Figura 1 — Menu; nível 1 (o Calan encontra a espada no baú); nível 2 (olho de chamas a disparar).</div>
+<div class="figuras">
+  <img src="img/opcoes.png" alt="Opções"><img src="img/boss.png" alt="Boss"><img src="img/fim.png" alt="Resultados">
+</div>
+<div class="legenda">Figura 2 — Opções (volumes e dificuldade); luta com o Guardião (variante Tanque); ecrã de resultados.</div>
+
+<h2>2. Funcionalidades implementadas</h2>
+<table>
+  <tr><th style="width:27%">Área</th><th>O que foi implementado</th></tr>
+  <tr><td>Mundo procedimental</td><td>Mapa de 6 salas (nível 1) e 8 salas (nível 2) gerado com semente; saída na sala mais longe, tesouro num beco sem saída, baús extra (moedas ou poção) noutros becos; obstáculos ao acaso, sempre com caminho entre as portas; arena do boss com plataformas geradas e verificadas.</td></tr>
+  <tr><td>Desafios procedimentais</td><td>Orçamento de dificuldade por sala gasto em inimigos (slime e olho de chamas); boss com duas variantes (Tanque e Ágil) e um fator de 0,8 a 1,5 calculado pelo desempenho nos níveis.</td></tr>
+  <tr><td>Personagem e combate</td><td>Calan com animações em 4 direções, murro e espada (opcional, no baú do nível 1); hit-stop, inimigo a piscar a branco e barras de vida dos inimigos; corações deixados pelos inimigos.</td></tr>
+  <tr><td>Boss</td><td>Caveira com duas mãos e três ataques (esmagar, feitiços com pontaria prevista e descer), fase de fúria abaixo de metade da vida, cor diferente por variante, vida ajustada à arma do Calan.</td></tr>
+  <tr><td>Interface</td><td>Barra de pré-carregamento; menu com Jogar, Como jogar e Opções; HUD com vida, pontos, nível, semente, minimapa e ícone da espada; mensagens; ecrã de pausa (P) com Continuar e Menu; ecrã de resultados com estatísticas.</td></tr>
+  <tr><td>Som</td><td>Efeitos sonoros e três músicas originais (nível 1, nível 2, boss), geradas por scripts Python; volumes da música e dos efeitos, som ligado/desligado e tecla M.</td></tr>
+  <tr><td>Persistência</td><td>Melhores pontuações (com data e semente) e opções guardadas no <code>localStorage</code>.</td></tr>
+  <tr><td>Dificuldade</td><td>Fácil, Normal e Difícil (vida dos inimigos e do boss × 0,5, 1 ou 1,5), por cima da dificuldade adaptativa.</td></tr>
+  <tr><td>Telemóvel</td><td>Comandos táteis só em ecrãs táteis (joystick analógico, ATACAR, SALTAR no boss, MENU e PAUSA), ecrã inteiro, aviso para rodar o telemóvel. Testado num telemóvel real.</td></tr>
+  <tr><td>Arte</td><td>Sprites originais desenhados no Piskel (Calan, slime, olho, boss, troncos e pilares); cenário do pack Pixel Crawler com paredes, portões e escadas gerados por código e retocados à mão.</td></tr>
+</table>
+<p>Em relação ao relatório inicial, os nomes das classes ficaram em português (por exemplo, <code>GeradorNivel</code> em vez de <i>RoomGenerator</i> e <code>Metricas</code> em vez de <i>DifficultyManager</i>), e foram acrescentados a espada, os baús extra, a versão para telemóvel, a pausa e a escolha da dificuldade.</p>
+
+<h2>3. Conceitos técnicos</h2>
+
+<h3>3.1 Geração procedimental do mundo (<code>Aleatorio.js</code>, <code>GeradorNivel.js</code>, <code>GeradorArena.js</code>)</h3>
+<p>Todo o acaso do jogo passa por um gerador de números com semente (<code>Aleatorio</code>, algoritmo <i>mulberry32</i>). Cada nível usa uma semente derivada da semente da partida, por isso o nível 2 é sempre o mesmo para a mesma semente, faça o jogador o que fizer no nível 1. A geração de um nível segue quatro passos:</p>
+<ol>
+  <li><b>Mapa por crescimento aleatório:</b> começa-se numa sala da grelha e, de cada vez, escolhe-se uma sala já existente e uma direção livre, e cria-se lá uma sala nova ligada à anterior. Assim o mapa é sempre conexo. Depois juntam-se algumas ligações extra entre vizinhas, para haver ciclos e não ser só um corredor.</li>
+  <li><b>Verificação com pesquisa em largura (BFS):</b> a partir da entrada, a BFS confirma que todas as salas se alcançam e dá a distância de cada uma. A <b>saída</b> fica na sala mais longe e o <b>tesouro</b> num beco sem saída (uma sala com uma só porta); os outros becos podem ter um baú extra. Se a verificação falhasse, o mapa era gerado de novo.</li>
+  <li><b>Conteúdo das salas com <i>flood fill</i>:</b> os obstáculos (troncos ou pilares, em blocos de 1 a 4 tiles) são postos ao acaso, longe da frente das portas e do centro da sala, e um <i>flood fill</i> a partir do centro confirma que todo o chão e todas as portas continuam ligados. Se algum pedaço de chão ficar fechado, os obstáculos são sorteados de novo.</li>
+  <li><b>Desafios:</b> cada sala recebe o seu orçamento de dificuldade (secção 3.2).</li>
+</ol>
+<p>A <b>arena do boss</b> segue a mesma ideia: as plataformas são geradas com a semente dentro das regras da variante (Tanque: mais altas e afastadas; Ágil: mais baixas e próximas) e uma BFS sobre os saltos possíveis confirma que todas se alcançam a partir do chão. Num teste com 1000 sementes, nenhuma precisou da arena de reserva.</p>
+
+<h3>3.2 Desafios procedimentais e dificuldade adaptativa (<code>Orcamento.js</code>, <code>Metricas.js</code>)</h3>
+<p><b>Orçamento de dificuldade.</b> Cada sala recebe pontos: <code>orcamentoBase + distância à entrada × orcamentoPorDistancia</code> (2 + d no nível 1 e 4 + d no nível 2). A sala de entrada tem 0, a de saída × 1,5 e a do tesouro × 0,5. Os pontos são gastos em inimigos, escolhidos ao acaso com pesos entre os que ainda cabem no que resta (slime custa 2, olho custa 3; no nível 1 os slimes saem 4 vezes mais do que os olhos e no nível 2 saem tanto como eles). Assim os inimigos mudam em cada partida, mas a dificuldade cresce de forma controlada à medida que o jogador se afasta da entrada. No nível 2 os inimigos têm também 1,5× a vida e 1,2× a velocidade.</p>
+<p><b>Boss adaptativo.</b> Durante os níveis, <code>Metricas</code> regista os inimigos derrotados, o dano sofrido, os tesouros, as salas limpas e o tempo de combate. No fim do nível 2 isso é convertido em:</p>
+<ul>
+  <li><b>Estilo e variante:</b> quem limpa as salas em menos de 12 s, em média, é <i>agressivo</i> e enfrenta o <b>Tanque</b>; quem demora mais é <i>cauteloso</i> e enfrenta o <b>Ágil</b>.</li>
+  <li><b>Fator (0,8 a 1,5):</b> começa em 1 e sobe com a vida que resta, os inimigos derrotados e a rapidez; desce com o dano sofrido. Multiplica a vida e a velocidade dos feitiços e encurta as pausas entre ataques.</li>
+</ul>
+<table class="evitar">
+  <tr><th>Variante</th><th>Vida base</th><th>Pausa entre ataques</th><th>Feitiços (calmo / fúria)</th><th>Ataque preferido</th><th>Arena</th></tr>
+  <tr><td>Tanque (ferrugem)</td><td>20</td><td>1,15 s</td><td>3 / 4</td><td>Esmagar com as mãos</td><td>Plataformas altas e afastadas</td></tr>
+  <tr><td>Ágil (azul gelo)</td><td>15</td><td>0,75 s</td><td>3 / 5</td><td>Rajadas de feitiços</td><td>Plataformas baixas e próximas</td></tr>
+</table>
+<p>A vida do boss é ainda multiplicada pelo dano da arma do Calan (com a espada tem o dobro), para a luta durar o mesmo número de golpes com ou sem espada, e pela dificuldade escolhida nas Opções. O jogo mostra o resultado à entrada da luta (por exemplo, "Desempenho: agressivo — Guardião: TANQUE (×1,12)") e no ecrã de resultados.</p>
+
+<h2>4. Problema técnico: inimigos a atravessar as paredes</h2>
+<p><b>O problema.</b> Ao jogar no meu telemóvel, um olho de chamas saiu da sala pela parede de baixo (tirei uma captura de ecrã). As paredes são tiles com colisão (<code>collider</code> do Arcade Physics) e, nos testes no PC, isto nunca tinha acontecido.</p>
+<p><b>Abordagem.</b> Primeiro procurei a causa em vez de mexer logo nos valores. No Arcade Physics, o <code>collider</code> só separa dois corpos quando a sobreposição é pequena (até cerca de 4 px, o <code>OVERLAP_BIAS</code>). Se um empurrão — um golpe do Calan ou outro inimigo — enterra o inimigo mais do que isso na parede, o motor deixa de o separar e o inimigo continua a andar através dela. O olho foge do Calan, por isso, uma vez enterrado, seguia para fora da sala. Para confirmar, fiz um teste que põe inimigos já enterrados na parede de baixo, a andar para fora: sem correção, saíam sempre da sala.</p>
+<p><b>Solução adotada.</b> Na <code>GameScene</code>, os limites do mundo físico passaram a ser o interior da sala (<code>physics.world.setBounds</code>, sem a parede de 1 tile à volta) e os inimigos têm <code>setCollideWorldBounds(true)</code>. Os limites do mundo corrigem a posição seja qual for a sobreposição, por isso servem de rede de segurança por trás do <code>collider</code>. O Calan não fica preso a estes limites, porque tem de passar pelas portas. Com a correção, o mesmo teste deixou os inimigos sempre no interior. Esta correção foi feita num ramo à parte e entrou no <code>main</code> por <i>pull request</i>.</p>
+<p><b>Outro exemplo — o Ágil que não acertava.</b> Depois de deixar o boss mais difícil, medi a dificuldade com um teste automático (o Calan corre 25 s sem atacar e contam-se os corações perdidos). Mesmo com mais feitiços, o Ágil quase não tirava vida. Ao contar os feitiços, vi que todos acabavam numa plataforma: as plataformas baixas do Ágil cobrem quase toda a arena e protegiam o Calan. A primeira abordagem (mais feitiços e mais rápidos) não resolvia; a solução foi os feitiços atravessarem as plataformas. Com todas as alterações, a média passou de 1,7 para 3,25 corações perdidos no Ágil e de 1,3 para 1,75 no Tanque.</p>
+
+<h2>5. Trabalho feito com ajuda humana e de IA</h2>
+<p><b>Feito por mim:</b> a ideia e o desenho do jogo no relatório inicial (duas vistas, dois níveis, conceitos técnicos, boss com variantes); todos os sprites no Piskel (Calan com murro e espada, slime, olho, boss, troncos e pilares) e os retoques ao cenário e às escadas; ideias de jogo como a espada opcional no baú, os baús extra, a vida cheia no nível 2 e a correção da descida das escadas; a escolha do pack de cenário e da versão sem Vite; os testes a jogar (incluindo no telemóvel), onde encontrei vários bugs; e a decisão de não usar músicas protegidas por direitos de autor.</p>
+<p><b>Ajuda humana:</b> a ideia das barras de vida dos inimigos foi de um colega.</p>
+<p><b>Ajuda de IA:</b> usei o Claude (Anthropic), através do Claude Code. A IA escreveu a maior parte do código (cenas, gerador, orçamento, boss, comandos táteis), os scripts Python dos sons, das músicas e do cenário, os testes automáticos no browser e os comentários, e ajudou a diagnosticar bugs (o jogo a congelar ao mudar de sala, as paredes, as plataformas do Ágil). Eu decidi o que se fazia, rejeitei ou ajustei propostas, revi cada alteração antes de a enviar para o GitHub e pedi que o código ficasse simples e comentado, para o conseguir explicar e modificar na defesa. O registo completo, sessão a sessão, e a declaração de utilização de IA estão no diário (Anexo A).</p>
+
+<h2>6. Melhorias possíveis</h2>
+<ul>
+  <li><b>Mais variedade de inimigos e de salas</b> (por exemplo, um inimigo que dispara em linha ou salas com armadilhas): o orçamento já aceita novos tipos com o seu custo, por isso seria a forma mais direta de tornar cada partida mais diferente.</li>
+  <li><b>Músicas em OGG/MP3 em vez de WAV</b> (~3,5 MB): o carregamento seria mais rápido, sobretudo no telemóvel e em servidores mais lentos.</li>
+  <li><b>Validação automática das sementes:</b> um script que gere milhares de níveis e confirme as regras (BFS, flood fill, orçamento), como já foi feito para a arena, para provar que nenhuma semente dá um nível impossível.</li>
+  <li><b>Mais adaptação durante os níveis</b> e não só no boss: por exemplo, ajustar o orçamento das salas seguintes à vida do jogador, para a curva de dificuldade ser mais suave.</li>
+  <li><b>Pontuações online</b> em vez de só no <code>localStorage</code>, para comparar resultados com a mesma semente entre jogadores.</li>
+  <li><b>Mais níveis e animações</b> (por exemplo, a morte dos inimigos e do Calan) e acessibilidade (teclas configuráveis).</li>
+</ul>
+
+</div>
+
+<!-- ===================== REFERÊNCIAS ===================== -->
+<div class="quebra">
+<h2>Referências e créditos</h2>
+<ul>
+  <li>Phaser 4 (Phaser Studio) — motor de jogo, cópia local em <code>lib/</code>. https://phaser.io</li>
+  <li><b>Pixel Crawler - Free Pack</b>, de Anokolisa (https://www.patreon.com/Anokolisa) — tiles do chão, plantas, cripta da arena do boss e ícones dos baús (moeda e poção). Licença do autor: uso livre em projetos, incluindo de estudo; os assets podem ser alterados.</li>
+  <li>Referência visual dos inimigos e do boss: fan art em pixel art de bosses do <b>Terraria</b> (King Slime, Eye of Cthulhu e Skeletron; Terraria © Re-Logic), do utilizador <b>Cepolla</b> no Reddit (r/Terraria e r/PixelArt). Os sprites do jogo foram desenhados por mim; a imagem original não está no projeto.</li>
+  <li>Referência visual do cabelo e do barrete do Calan: Link (Nintendo), apenas como inspiração.</li>
+  <li>Algoritmo mulberry32 — gerador pseudoaleatório com semente usado em <code>Aleatorio.js</code>.</li>
+  <li>Claude (Anthropic), através do Claude Code — assistência no código e na documentação (ver secção 5 e Anexo A).</li>
+  <li>Material original: sprites, troncos e pilares (Piskel); paredes, portões e escadas gerados por <code>ferramentas/gerar_cenario.py</code> e retocados à mão; efeitos sonoros e músicas gerados por <code>ferramentas/gerar_sons.py</code> e <code>ferramentas/gerar_musica.py</code>. Lista completa em <code>CREDITS.md</code>.</li>
+  <li>Repositório: https://github.com/rodrigo09malheiro/Calan-JungleQuest</li>
+</ul>
+</div>
+
+<!-- ===================== ANEXO ===================== -->
+<div class="quebra anexo">
+<h1>Anexo A — Diário de desenvolvimento</h1>
+<!--DIARIO-->
+</div>
+
+</body>
+</html>

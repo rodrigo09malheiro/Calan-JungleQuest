@@ -527,6 +527,17 @@
 **Testes:**
 - Testei a versão final no meu telemóvel: está tudo a funcionar.
 
+### Sessão 10 (continuação) — vídeo e relatório final
+**Atividades realizadas:**
+- Escrevi o guião do vídeo de demonstração (~20 s): menu e opções, nível 1 até à espada, um pouco do nível 2, mais tempo na luta com o boss e o ecrã final, com música mais leve nos níveis e mais pesada no boss. Depois de ver a primeira versão, pedi mais tempo para os inimigos comuns.
+- O vídeo foi gravado a partir de uma partida jogada por um bot (seed 2025), com as músicas do próprio jogo.
+- Relatório final em `relatorio/` (HTML e PDF), com capturas tiradas do vídeo e este diário em anexo.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: gravar e montar o vídeo a partir do meu guião e escrever o relatório final a partir deste diário e do código.
+- O que alterei/validei: escrevi o guião do vídeo, pedi as alterações e aprovei a versão final.
+
 ---
 
 # Declaração de utilização de IA

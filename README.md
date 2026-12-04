@@ -23,6 +23,7 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 - `src/entities/` — Calan (salas), CalanLateral (boss), Inimigo, Slime, Olho e Boss
 - `src/config.js` — constantes (tile, escala, velocidades)
 - `assets/` — folhas de sprites, cenário (`cenario/`), sons (`sons/`) e músicas (`musica/`)
+- `relatorio/` — relatório final (`relatorio.html` e o PDF, com o diário em anexo) e as capturas usadas (`img/`)
 - `ferramentas/` — scripts Python que geram os sons e as músicas e montam as folhas do cenário e do Calan.
   O cenário das salas foi feito com `montar_tileset.py` (chão, rochas e plantas do pack) e `gerar_cenario.py` (paredes, portões e escadas), e o `tiles.png` e o `escada.png` foram depois retocados à mão no Piskel (as rochas passaram a troncos e pilares desenhados por mim). Correr os scripts outra vez apaga esses retoques.
 
