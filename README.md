@@ -19,7 +19,7 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 
 ## Estrutura
 - `index.html` — carrega o Phaser (`lib/phaser.min.js`) e o jogo (`src/main.js`)
-- `src/scenes/` — cenas (Boot, Menu, Game, Boss, HUD, GameOver e Toque, os comandos táteis)
+- `src/scenes/` — cenas (Boot com a barra de pré-carregamento, Menu, Controlos ("Como jogar"), Opcoes, Game, Boss, HUD, GameOver e Toque, os comandos táteis)
 - `src/entities/` — Calan (salas), CalanLateral (boss), Inimigo, Slime, Olho e Boss
 - `src/config.js` — constantes (tile, escala, velocidades)
 - `assets/` — folhas de sprites, cenário (`cenario/`), sons (`sons/`) e músicas (`musica/`)
@@ -29,7 +29,15 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 ## Controlos
 - Salas (vista de cima): setas ou WASD para andar, ESPAÇO ou J para atacar.
 - Boss (vista lateral): setas/A-D para andar, CIMA ou W para saltar, ESPAÇO ou J para atacar.
+- M liga e desliga o som durante o jogo (aparece "Som desligado" no HUD).
 - ESC volta ao menu.
+- No menu: ENTER joga, C abre o "Como jogar" (objetivo e todas as teclas) e O abre as Opções. Também se pode clicar nos botões.
+
+### Opções de som
+- Volume da música e volume dos efeitos (0 a 10) e ligar/desligar todo o som.
+- Com o rato: botões - e +. Com o teclado: CIMA/BAIXO escolhem a linha e ESQUERDA/DIREITA mudam o valor.
+- Enquanto se está nas Opções ouve-se a música, para ajustar o volume.
+- As escolhas ficam guardadas no `localStorage` (`Opcoes.js`) e valem para as próximas vezes.
 
 ### Telemóvel / tablet
 Num ecrã tátil aparecem comandos por cima do jogo (no PC não aparecem):
@@ -37,7 +45,7 @@ Num ecrã tátil aparecem comandos por cima do jogo (no PC não aparecem):
 - ATACAR: botão vermelho à direita.
 - SALTAR: botão azul, só na luta com o boss.
 - MENU: canto superior direito; toca duas vezes para sair.
-- No menu e no fim da partida, toca no ecrã ou nos botões. Joga-se com o telemóvel na horizontal.
+- No menu e no fim da partida, toca nos botões (Jogar, Como jogar, Opções). Joga-se com o telemóvel na horizontal.
 - Para testar os comandos no PC: `index.html?toque=1`.
 
 Para jogar no telemóvel com o XAMPP ou com o servidor do Python, o telemóvel tem de estar na mesma rede Wi-Fi:
@@ -87,3 +95,5 @@ Cada partida usa uma semente ao acaso, mostrada no HUD. Para repetir um mapa, ab
 - `src/sistemas/GeradorArena.js` — plataformas da arena do boss geradas com semente e verificadas
 - `src/sistemas/Toque.js` — deteta ecrãs táteis e guarda o estado do joystick e dos botões
 - `src/sistemas/Partida.js`, `Recordes.js`, `Sons.js`
+- `src/sistemas/Opcoes.js` — volumes e som ligado/desligado, guardados no `localStorage`
+- `src/sistemas/Botao.js` — botão dos menus (rato e toque)

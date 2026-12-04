@@ -436,6 +436,27 @@
 - Finalidade: medir a dificuldade, encontrar o problema das plataformas, ajustar os valores e testar.
 - O que alterei/validei: achei o boss demasiado fácil e pedi que ficasse mais difícil.
 
+### Sessão 9 (continuação) — pré-carregamento, opções de som e "Como jogar"
+**Objetivo:** juntar os extras previstos no relatório inicial (barra de pré-carregamento e opções de volume) e um ecrã com o que faz cada tecla.
+**Atividades realizadas:**
+- Barra de pré-carregamento na `BootScene`: o evento `progress` do loader (0 a 1) estica a barra e mostra a percentagem. Com as músicas (~3,5 MB) o carregamento já se nota, sobretudo no Render.
+- Menu novo com três botões: Jogar, Como jogar e Opções (no PC também ENTER, C e O). O botão está em `sistemas/Botao.js` e é usado também no Game Over. Só fica ativo passados 300 ms, para o clique do ecrã anterior não o carregar sem querer.
+- Ecrã "Como jogar" (`ControlosScene`): o objetivo e uma tabela com cada tecla e o que faz; no telemóvel mostra os comandos táteis.
+- Ecrã de Opções (`OpcoesScene`): volume da música, volume dos efeitos (0 a 10) e som ligado/desligado. Funciona com o rato (botões - e +) e com o teclado (setas). Enquanto se ajusta, ouve-se a música do nível 1 e, ao mudar os efeitos, um som de exemplo.
+- As opções ficam guardadas no `localStorage` (`sistemas/Opcoes.js`, como os recordes) e o `Sons.js` lê os volumes daí.
+- Durante o jogo, a tecla M liga/desliga o som, e o HUD mostra "Som desligado (M)".
+
+**Problemas:**
+- No teste automático, carregar em várias teclas no mesmo instante fazia o Phaser repetir algumas. Com 60 ms entre teclas (mais depressa do que uma pessoa carrega) funciona sempre certo; era um efeito do teste e não do jogo.
+
+**Testes:**
+- Barra de pré-carregamento (com as músicas atrasadas de propósito), menu, "Como jogar" no PC e no telemóvel (`?toque=1`), opções pelo teclado e pelo rato, opções guardadas depois de recarregar a página, música com o volume escolhido e tecla M no jogo.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: implementar a barra de pré-carregamento, os ecrãs de opções e de controlos e testar.
+- O que alterei/validei: pedi as opções de som (silenciar e mudar os volumes) e o ecrã com o que faz cada tecla.
+
 ---
 
 # Declaração de utilização de IA

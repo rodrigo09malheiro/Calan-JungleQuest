@@ -1,6 +1,8 @@
 import { ECRA_LARGURA, ECRA_ALTURA } from './config.js';
 import BootScene from './scenes/BootScene.js';
 import MenuScene from './scenes/MenuScene.js';
+import ControlosScene from './scenes/ControlosScene.js';
+import OpcoesScene from './scenes/OpcoesScene.js';
 import GameScene from './scenes/GameScene.js';
 import HUDScene from './scenes/HUDScene.js';
 import BossScene from './scenes/BossScene.js';
@@ -28,7 +30,7 @@ const config = {
   // Ordem das cenas: a primeira (Boot) arranca sozinha; as outras são abertas pelo código.
   // O HUD corre por cima da GameScene ao mesmo tempo (scene.launch);
   // no telemóvel, os comandos táteis (ToqueScene) ficam por cima do HUD.
-  scene: [BootScene, MenuScene, GameScene, BossScene, HUDScene, GameOverScene, ToqueScene],
+  scene: [BootScene, MenuScene, ControlosScene, OpcoesScene, GameScene, BossScene, HUDScene, GameOverScene, ToqueScene],
 };
 
 // window.jogo permite inspecionar o jogo na consola do navegador (depuração).

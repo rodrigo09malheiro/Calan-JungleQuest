@@ -1,5 +1,7 @@
 import { ECRA_LARGURA, HUD_ALTURA, VIDA_CALAN, NIVEIS } from '../config.js';
 import Toque from '../sistemas/Toque.js';
+import Sons from '../sistemas/Sons.js';
+import Opcoes from '../sistemas/Opcoes.js';
 
 // HUD: faixa no topo com vida, pontuação, nível, semente e minimapa
 // (na luta com o boss, o minimapa dá lugar à barra de vida do guardião).
@@ -36,6 +38,12 @@ export default class HUDScene extends Phaser.Scene {
     this.txtMensagem = this.add.text(ECRA_LARGURA / 2, 300, '', estiloMsg).setOrigin(0.5);
     this.txtMensagem2 = this.add.text(ECRA_LARGURA / 2, 342, '', { ...estiloMsg, color: '#ffe08a' }).setOrigin(0.5);
 
+    // Tecla M: liga/desliga o som durante o jogo (o HUD está aberto nas salas e no boss).
+    // Com o som desligado aparece um aviso por baixo dos corações.
+    const sons = new Sons(this);
+    this.input.keyboard.on('keydown-M', () => sons.alternarMudo());
+    this.txtMudo = this.add.text(380, 46, 'Som desligado (M)', { ...estilo, fontSize: '14px', color: '#8a8aa0' });
+
     // Telemóvel/tablet: abre os comandos táteis por cima de tudo e fecha-os com o HUD.
     if (Toque.ativo) {
       this.scene.launch('Toque');
@@ -49,6 +57,7 @@ export default class HUDScene extends Phaser.Scene {
 
     this.txtPontos.setText(`Pontos: ${p.pontuacao}`);
     this.txtSemente.setText(`seed ${p.semente}`);
+    this.txtMudo.setVisible(Opcoes.valores.mudo);
     this.desenharCoracoes(p.vida);
     this.iconeEspada.setTint(p.temEspada ? 0xffffff : 0x303040).setAlpha(p.temEspada ? 1 : 0.7);
 

@@ -1,5 +1,5 @@
-import { FRAME_CALAN, ALTURA_CALAN } from '../config.js';
-import { LISTA_SONS, LISTA_MUSICAS } from '../sistemas/Sons.js';
+import { FRAME_CALAN, ALTURA_CALAN, ECRA_LARGURA, ECRA_ALTURA } from '../config.js';
+import Sons, { LISTA_SONS, LISTA_MUSICAS } from '../sistemas/Sons.js';
 
 // Caminho de um asset com um número diferente em cada arranque (?v=...).
 // Assim o navegador pede sempre a versão atual do ficheiro e nunca usa uma imagem
@@ -13,6 +13,7 @@ export default class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
 
   preload() {
+    this.mostrarProgresso();
     // Folha do Calan: grelha 4x5 de células 48x48 (frames 0 a 18, linha a linha).
     this.load.spritesheet('calan', asset('calan.png'), { frameWidth: FRAME_CALAN, frameHeight: ALTURA_CALAN });
     // Efeitos: 0 espada (usada no baú e no HUD), 1 a 3 arcos antigos (já não usados).
@@ -37,7 +38,23 @@ export default class BootScene extends Phaser.Scene {
     for (const nome of LISTA_MUSICAS) this.load.audio('musica_' + nome, asset(`musica/${nome}.wav`));
   }
 
+  // Barra de pré-carregamento: enche à medida que os ficheiros chegam (as músicas são os maiores).
+  // O evento 'progress' do loader dá um valor de 0 a 1.
+  mostrarProgresso() {
+    const cx = ECRA_LARGURA / 2, cy = ECRA_ALTURA / 2, largura = 400, altura = 24;
+    this.add.text(cx, cy - 44, 'A carregar...', { fontSize: '24px', color: '#ffffff' }).setOrigin(0.5);
+    this.add.rectangle(cx, cy, largura, altura).setStrokeStyle(2, 0xffffff);
+    const barra = this.add.rectangle(cx - largura / 2 + 4, cy, largura - 8, altura - 8, 0x9fd8a8).setOrigin(0, 0.5);
+    const percentagem = this.add.text(cx, cy + 40, '0%', { fontSize: '20px', color: '#cfd8dc' }).setOrigin(0.5);
+    barra.scaleX = 0;
+    this.load.on('progress', (p) => {
+      barra.scaleX = p;
+      percentagem.setText(`${Math.round(p * 100)}%`);
+    });
+  }
+
   create() {
+    new Sons(this).aplicarOpcoes();   // som ligado/desligado como ficou da última vez
     this.criarAnimacoes();
     this.criarTexturas();
     this.scene.start('Menu');
