@@ -326,7 +326,6 @@ export default class GameScene extends Phaser.Scene {
     this.danoNestaSala += 1;
     this.sons.tocar('dano');
     this.cameras.main.shake(120, 0.004);
-    this.cameras.main.flash(120, 200, 30, 40);   // ecrã vermelho por um instante
     this.calan.levarDano(agora, ox, oy);
     if (this.partida.vida <= 0) this.fimDeJogo(false);
   }
