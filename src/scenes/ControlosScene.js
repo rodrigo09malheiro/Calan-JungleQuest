@@ -21,6 +21,7 @@ const TECLAS_PC = [
   ['CIMA ou W', 'saltar (segurar = mais alto)'],
   ['ESPAÇO ou J', 'atacar'],
   ['Durante o jogo'],
+  ['P', 'pausa'],
   ['M', 'ligar / desligar o som'],
   ['ESC', 'voltar ao menu'],
 ];
@@ -29,6 +30,7 @@ const TECLAS_TOQUE = [
   ['Joystick (lado esquerdo)', 'andar'],
   ['Botão ATACAR', 'atacar'],
   ['Botão SALTAR', 'saltar, só no guardião'],
+  ['Botão PAUSA', 'pausa / continuar'],
   ['Botão MENU (2 toques)', 'voltar ao menu'],
   ['Som e volumes'],
   ['Menu > Opções', 'música, efeitos e som'],

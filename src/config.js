@@ -44,6 +44,14 @@ export const OPOSTA = { cima: 'baixo', baixo: 'cima', esq: 'dir', dir: 'esq' };
 // Deslocamento na grelha do mapa para cada direção.
 export const PASSO = { cima: [0, -1], baixo: [0, 1], esq: [-1, 0], dir: [1, 0] };
 
+// Dificuldade escolhida pelo jogador nas Opções: multiplica a vida dos inimigos e do guardião.
+// (A dificuldade adaptativa do boss continua a funcionar por cima desta.)
+export const DIFICULDADES = {
+  facil:   { nome: 'Fácil',   vida: 0.5 },
+  normal:  { nome: 'Normal',  vida: 1 },
+  dificil: { nome: 'Difícil', vida: 1.5 },
+};
+
 // Inimigos: pontos dados ao derrotar e "custo" no orçamento de dificuldade.
 export const INIMIGOS = {
   slime: { vida: 2, pontos: 100, custo: 2 },

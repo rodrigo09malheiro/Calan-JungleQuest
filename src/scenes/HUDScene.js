@@ -1,4 +1,4 @@
-import { ECRA_LARGURA, HUD_ALTURA, VIDA_CALAN, NIVEIS } from '../config.js';
+import { ECRA_LARGURA, ECRA_ALTURA, HUD_ALTURA, VIDA_CALAN, NIVEIS } from '../config.js';
 import Toque from '../sistemas/Toque.js';
 import Sons from '../sistemas/Sons.js';
 import Opcoes from '../sistemas/Opcoes.js';
@@ -44,10 +44,34 @@ export default class HUDScene extends Phaser.Scene {
     this.input.keyboard.on('keydown-M', () => sons.alternarMudo());
     this.txtMudo = this.add.text(380, 46, 'Som desligado (M)', { ...estilo, fontSize: '14px', color: '#8a8aa0' });
 
+    // Tecla P: pausa. O HUD é a única cena que continua a correr, por isso é ele que pausa
+    // a cena de jogo (salas ou boss) e mostra o aviso por cima de tudo.
+    this.ecraPausa = this.add.container(0, 0, [
+      this.add.rectangle(0, HUD_ALTURA, ECRA_LARGURA, ECRA_ALTURA - HUD_ALTURA, 0x000000, 0.6).setOrigin(0),
+      this.add.text(ECRA_LARGURA / 2, 330, 'Pausa', { ...estilo, fontSize: '48px' }).setOrigin(0.5),
+      this.add.text(ECRA_LARGURA / 2, 390, Toque.ativo ? 'Toca em PAUSA para continuar' : 'P para continuar', { ...estilo, color: '#cfd8dc' }).setOrigin(0.5),
+    ]).setVisible(false);
+    this.input.keyboard.on('keydown-P', () => this.alternarPausa());
+
     // Telemóvel/tablet: abre os comandos táteis por cima de tudo e fecha-os com o HUD.
     if (Toque.ativo) {
       this.scene.launch('Toque');
       this.events.once('shutdown', () => this.scene.stop('Toque'));
+    }
+  }
+
+  // Pausa ou continua a cena de jogo que estiver aberta. scene.pause() pára o update,
+  // a física, os temporizadores e as animações dessa cena; o som também fica em pausa.
+  alternarPausa() {
+    const jogo = this.scene.isActive('Boss') || this.scene.isPaused('Boss') ? 'Boss' : 'Game';
+    if (this.scene.isPaused(jogo)) {
+      this.scene.resume(jogo);
+      this.sound.resumeAll();
+      this.ecraPausa.setVisible(false);
+    } else {
+      this.scene.pause(jogo);
+      this.sound.pauseAll();
+      this.ecraPausa.setVisible(true);
     }
   }
 

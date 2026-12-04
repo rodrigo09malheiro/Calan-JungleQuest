@@ -1,4 +1,5 @@
 import { TILE, CHAO_Y } from '../config.js';
+import Opcoes from '../sistemas/Opcoes.js';
 
 // Frames de assets/boss.png (grelha 3x4 de células 64x64), pela ordem em que foram desenhados.
 export const FRAMES_BOSS = {
@@ -43,8 +44,8 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     this.fator = fator;
     this.rng = rng;
     this.plataformas = plataformas;         // para as mãos pararem em cima delas
-    // Vida = vida da variante x fator do desempenho x dano da arma do Calan.
-    this.vidaMax = Math.round(variante.vida * fator * danoCalan);
+    // Vida = vida da variante x fator do desempenho x dano da arma do Calan x dificuldade (Opções).
+    this.vidaMax = Math.round(variante.vida * fator * danoCalan * Opcoes.dificuldade().vida);
     this.vida = this.vidaMax;
     this.ativo = false;                     // só ataca depois da apresentação
     this.morto = false;

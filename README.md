@@ -29,12 +29,14 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 ## Controlos
 - Salas (vista de cima): setas ou WASD para andar, ESPAÇO ou J para atacar.
 - Boss (vista lateral): setas/A-D para andar, CIMA ou W para saltar, ESPAÇO ou J para atacar.
+- P põe o jogo em pausa (e P outra vez continua).
 - M liga e desliga o som durante o jogo (aparece "Som desligado" no HUD).
 - ESC volta ao menu.
 - No menu: ENTER joga, C abre o "Como jogar" (objetivo e todas as teclas) e O abre as Opções. Também se pode clicar nos botões.
 
-### Opções de som
+### Opções
 - Volume da música e volume dos efeitos (0 a 10) e ligar/desligar todo o som.
+- Dificuldade: Fácil, Normal ou Difícil. Multiplica a vida dos inimigos e do guardião por 0,5, 1 ou 1,5 (`DIFICULDADES` no `src/config.js`); a dificuldade adaptativa do boss continua a funcionar por cima. O ecrã de resultados mostra a dificuldade usada.
 - Com o rato: botões - e +. Com o teclado: CIMA/BAIXO escolhem a linha e ESQUERDA/DIREITA mudam o valor.
 - Enquanto se está nas Opções ouve-se a música, para ajustar o volume.
 - As escolhas ficam guardadas no `localStorage` (`Opcoes.js`) e valem para as próximas vezes.
@@ -45,6 +47,7 @@ Num ecrã tátil aparecem comandos por cima do jogo (no PC não aparecem):
 - ATACAR: botão vermelho à direita.
 - SALTAR: botão azul, só na luta com o boss.
 - MENU: canto superior direito; toca duas vezes para sair.
+- PAUSA: por baixo do MENU; um toque pausa, outro continua.
 - No menu e no fim da partida, toca nos botões (Jogar, Como jogar, Opções). Joga-se com o telemóvel na horizontal.
 - Para testar os comandos no PC: `index.html?toque=1`.
 
@@ -95,5 +98,5 @@ Cada partida usa uma semente ao acaso, mostrada no HUD. Para repetir um mapa, ab
 - `src/sistemas/GeradorArena.js` — plataformas da arena do boss geradas com semente e verificadas
 - `src/sistemas/Toque.js` — deteta ecrãs táteis e guarda o estado do joystick e dos botões
 - `src/sistemas/Partida.js`, `Recordes.js`, `Sons.js`
-- `src/sistemas/Opcoes.js` — volumes e som ligado/desligado, guardados no `localStorage`
+- `src/sistemas/Opcoes.js` — volumes, som ligado/desligado e dificuldade, guardados no `localStorage`
 - `src/sistemas/Botao.js` — botão dos menus (rato e toque)

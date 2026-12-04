@@ -457,6 +457,24 @@
 - Finalidade: implementar a barra de pré-carregamento, os ecrãs de opções e de controlos e testar.
 - O que alterei/validei: pedi as opções de som (silenciar e mudar os volumes) e o ecrã com o que faz cada tecla.
 
+### Sessão 9 (continuação) — pausa e dificuldade
+**Objetivo:** pausa durante o jogo e escolha da dificuldade (a configuração da dificuldade é um dos exemplos de "Outros requisitos" do enunciado).
+**Atividades realizadas:**
+- Pausa com a tecla P (`alternarPausa()` no `HUDScene.js`). O HUD é a única cena que continua a correr, por isso é ele que faz `scene.pause()` à cena de jogo (salas ou boss) e mostra "Pausa" por cima. `scene.pause()` pára o update, a física, os temporizadores e as animações dessa cena; o som também fica em pausa.
+- Dificuldade nas Opções: Fácil, Normal ou Difícil (`DIFICULDADES` no `config.js`), guardada com as outras opções. Multiplica a vida dos inimigos (`Inimigo.js`) e do guardião (`Boss.js`) por 0,5, 1 ou 1,5. A dificuldade adaptativa do boss continua a funcionar por cima desta.
+- O ecrã de resultados mostra a dificuldade usada, e o "Como jogar" a tecla P.
+- No telemóvel, botão PAUSA por baixo do MENU (`ToqueScene`): chama o mesmo `alternarPausa()` do HUD. A cena dos comandos táteis continua a correr durante a pausa, por isso o mesmo botão serve para continuar.
+
+**Testes:**
+- Em pausa o Calan não se mexe mesmo com as setas premidas, e volta a andar depois de P; a pausa também funciona no boss.
+- Botão PAUSA testado no modo telemóvel (`?toque=1`), nas salas e no boss.
+- Slimes do nível 1 com 2 de vida em Normal e 3 em Difícil; Tanque com 30 de vida em Difícil (20 x 1,5).
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: implementar a pausa e a dificuldade e testar.
+- O que alterei/validei: escolhi acrescentar a pausa e a dificuldade.
+
 ---
 
 # Declaração de utilização de IA

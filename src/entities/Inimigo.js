@@ -1,4 +1,5 @@
 import { INIMIGOS } from '../config.js';
+import Opcoes from '../sistemas/Opcoes.js';
 
 // Classe base dos inimigos: vida, dano recebido, recuo e morte.
 // As subclasses (Slime, Olho) só tratam do comportamento em pensar().
@@ -11,7 +12,8 @@ export default class Inimigo extends Phaser.Physics.Arcade.Sprite {
     this.setOrigin(0.5, 1);   // origem nos pés, como o Calan
 
     this.tipo = tipo;
-    this.vida = Math.ceil(INIMIGOS[tipo].vida * nivel.vidaInimigos);   // mais vida no nível 2
+    // Vida base x nível (mais vida no nível 2) x dificuldade escolhida nas Opções.
+    this.vida = Math.ceil(INIMIGOS[tipo].vida * nivel.vidaInimigos * Opcoes.dificuldade().vida);
     this.vidaMax = this.vida;
     this.pontos = INIMIGOS[tipo].pontos;
     this.multVel = nivel.velocidade;

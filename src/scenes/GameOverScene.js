@@ -4,6 +4,7 @@ import Recordes from '../sistemas/Recordes.js';
 import Toque from '../sistemas/Toque.js';
 import Sons from '../sistemas/Sons.js';
 import { botao } from '../sistemas/Botao.js';
+import Opcoes from '../sistemas/Opcoes.js';
 
 // Resultados: pontuação final, avaliação do desempenho e melhores pontuações.
 export default class GameOverScene extends Phaser.Scene {
@@ -27,7 +28,7 @@ export default class GameOverScene extends Phaser.Scene {
     const linhas = [
       `Inimigos derrotados: ${t.inimigos}   Tesouros: ${t.tesouros}   Dano sofrido: ${t.dano}`,
       `Tempo médio por sala: ${a.tempoPorSala.toFixed(1)} s   Estilo: ${a.estilo}`,
-      p.temEspada ? 'Arma: espada' : 'Arma: mãos (a espada ficou por encontrar)',
+      (p.temEspada ? 'Arma: espada' : 'Arma: mãos (a espada ficou por encontrar)') + `   Dificuldade: ${Opcoes.dificuldade().nome}`,
     ];
     if (p.boss) {
       const estado = p.bossDerrotado ? 'derrotado' : 'invicto';

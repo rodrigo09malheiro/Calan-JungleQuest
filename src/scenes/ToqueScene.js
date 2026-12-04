@@ -5,7 +5,7 @@ import Toque from '../sistemas/Toque.js';
 // É aberta pelo HUD e fecha com ele, por isso existe durante as salas e a luta com o boss.
 //  - metade esquerda do ecrã: joystick (aparece onde o dedo toca)
 //  - direita: botão ATACAR e, só na luta com o boss, o botão SALTAR
-//  - canto superior direito: botão MENU (toque duplo, para não sair sem querer)
+//  - canto superior direito: botão MENU (toque duplo, para não sair sem querer) e, por baixo, PAUSA
 
 const RAIO_JOYSTICK = 64;       // quanto o manípulo se afasta da base (píxeis do ecrã)
 const ZONA_MORTA = 0.2;         // movimentos mais pequenos do que isto são ignorados
@@ -15,6 +15,7 @@ const BOTOES = {
   saltar: { x: ECRA_LARGURA - 215, y: ECRA_ALTURA - 70, raio: 46, texto: 'SALTAR', cor: 0x6fa8dc },
 };
 const MENU = { x: ECRA_LARGURA - 52, y: HUD_ALTURA + 30, largura: 76, altura: 36 };
+const PAUSA = { ...MENU, y: MENU.y + 46 };   // mesmo tamanho, logo abaixo do MENU
 const ALPHA_SOLTO = 0.35;
 const ALPHA_PREMIDO = 0.75;
 
@@ -48,6 +49,9 @@ export default class ToqueScene extends Phaser.Scene {
     this.txtMenu = this.add.text(MENU.x, MENU.y, 'MENU', {
       fontFamily: 'monospace', fontSize: '16px', color: '#ffffff',
     }).setOrigin(0.5);
+    // Botão PAUSA (substitui a tecla P): um toque pausa, outro continua.
+    this.add.rectangle(PAUSA.x, PAUSA.y, PAUSA.largura, PAUSA.altura, 0x000000, 0.45).setStrokeStyle(2, 0xffffff, 0.6);
+    this.add.text(PAUSA.x, PAUSA.y, 'PAUSA', { fontFamily: 'monospace', fontSize: '16px', color: '#ffffff' }).setOrigin(0.5);
     this.txtConfirmar = this.add.text(MENU.x - MENU.largura / 2 - 10, MENU.y, 'Toca outra vez para sair', {
       fontFamily: 'monospace', fontSize: '15px', color: '#ffe08a', stroke: '#000000', strokeThickness: 3,
     }).setOrigin(1, 0.5).setVisible(false);
@@ -67,7 +71,7 @@ export default class ToqueScene extends Phaser.Scene {
 
   // O botão SALTAR só faz falta na luta com o boss (vista lateral).
   emLuta() {
-    return this.scene.isActive('Boss');
+    return this.scene.isActive('Boss') || this.scene.isPaused('Boss');
   }
 
   premir(pointer) {
@@ -77,6 +81,11 @@ export default class ToqueScene extends Phaser.Scene {
     if (Math.abs(x - MENU.x) <= MENU.largura / 2 + 8 && Math.abs(y - MENU.y) <= MENU.altura / 2 + 8) {
       if (this.time.now < this.menuConfirmarAte) this.sairParaMenu();
       else this.menuConfirmarAte = this.time.now + 2000;
+      return;
+    }
+    // PAUSA: quem pausa é o HUD (como com a tecla P). Esta cena continua a correr durante a pausa.
+    if (Math.abs(x - PAUSA.x) <= PAUSA.largura / 2 + 8 && Math.abs(y - PAUSA.y) <= PAUSA.altura / 2 + 8) {
+      this.scene.get('HUD').alternarPausa();
       return;
     }
 
