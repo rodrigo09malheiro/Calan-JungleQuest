@@ -152,7 +152,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     if (this.morto) return;
     this.estado = 'flutuar';
     this.setFrame(this.caraRepouso);
-    const pausa = this.v.pausa / this.fator * (this.furia ? 0.7 : 1);
+    const pausa = this.v.pausa / this.fator * (this.furia ? 0.6 : 1);
     this.proximoAtaque = this.scene.time.now + pausa;
   }
 
@@ -172,15 +172,16 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
   esmagarCom(mao, calan, depois) {
     const s = this.scene;
     mao.livre = true;
-    // 1) Sobe para cima do Calan.
+    // 1) Sobe para cima do sítio onde o Calan vai estar (como nos feitiços, ver 'previsao').
+    const alvoX = calan.x + calan.body.velocity.x * this.v.previsao;
     s.tweens.add({
-      targets: mao, x: Phaser.Math.Clamp(calan.x, 32, 288), y: 34, duration: 450, ease: 'Sine.easeInOut',
+      targets: mao, x: Phaser.Math.Clamp(alvoX, 32, 288), y: 34, duration: 380, ease: 'Sine.easeInOut',
       onComplete: () => {
         if (this.morto) return;
-        // 2) Roda para apontar para baixo e treme meio segundo (tempo para o jogador fugir).
+        // 2) Roda para apontar para baixo e treme 0,35 s (tempo para o jogador fugir).
         this.maoEmQueda(mao);
         s.tweens.add({
-          targets: mao, x: mao.x + 2, duration: 50, yoyo: true, repeat: 4,
+          targets: mao, x: mao.x + 2, duration: 50, yoyo: true, repeat: 3,
           onComplete: () => {
             if (this.morto) return;
             // 3) Cai a pique até à primeira superfície por baixo (plataforma ou chão).
@@ -212,7 +213,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
 
   // ---------- Ataque 2: feitiço (mágico) ----------
   // As duas mãos preparam o feitiço (frame 5) e disparam-no em leque na direção do Calan:
-  // 2 feitiços com o guardião calmo, 3 na fúria (config.js: feiticos e feiticosFuria).
+  // 3 feitiços com o guardião calmo e 4 ou 5 na fúria, conforme a variante (config.js: feiticos e feiticosFuria).
   disparar(calan) {
     this.estado = 'disparar';
     const s = this.scene;
@@ -222,12 +223,15 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     s.time.delayedCall(600, () => {
       if (this.morto) return;
       const n = this.furia ? this.v.feiticosFuria : this.v.feiticos;
+      // Alvo: onde o Calan vai estar daqui a 'previsao' segundos, se continuar a andar.
+      // Assim não basta correr para um lado para fugir aos feitiços.
+      const alvoX = calan.x + calan.body.velocity.x * this.v.previsao;
       for (let i = 0; i < n; i++) {
         const mao = maos[i % maos.length];
         // Sai do círculo vermelho, por cima da mão.
         const ox = mao.x, oy = mao.y - 6;
-        const base = Phaser.Math.Angle.Between(ox, oy, calan.x, calan.y - 12);
-        const desvio = (i - (n - 1) / 2) * 0.3;   // leque: ±0,15 rad com 2; -0,3/0/+0,3 com 3
+        const base = Phaser.Math.Angle.Between(ox, oy, alvoX, calan.y - 12);
+        const desvio = (i - (n - 1) / 2) * 0.3;   // leque: com 3 feitiços, -0,3/0/+0,3 rad à volta do Calan
         s.events.emit('boss-feitico', ox, oy, base + desvio, this.v.velTiro * this.fator, calan);
       }
       s.sons.tocar('fogo');
@@ -253,7 +257,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
         if (this.morto) return;
         s.sons.tocar('impacto');
         s.cameras.main.shake(120, 0.004);
-        s.time.delayedCall(1500, () => {
+        s.time.delayedCall(this.v.janela, () => {   // tempo em baixo: depende da variante
           if (this.morto) return;
           s.tweens.add({
             targets: this, y: ALTURA_VOO, duration: 650, ease: 'Sine.easeOut',

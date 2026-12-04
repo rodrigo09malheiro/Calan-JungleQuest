@@ -68,6 +68,8 @@ Os valores das duas armas estão em `ARMAS`, no `src/config.js`.
 ## Guardião (boss)
 - Duas variantes com o mesmo sprite: **Tanque** (cor de ferrugem, prefere esmagar com as mãos) e **Ágil** (azul gelo, prefere lançar feitiços). A cor de cada uma está em `cor`, no `BOSS` do `src/config.js`.
 - A variante é escolhida pelo desempenho nos níveis 1 e 2 (`Metricas.js`), e o fator (0,8 a 1,5) ajusta a vida, a velocidade e a frequência dos ataques.
+- As mãos e os feitiços apontam para onde o Calan vai estar (`previsao`), e os feitiços atravessam as plataformas: não basta correr nem esconder-se por baixo delas.
+- A melhor altura para bater no guardião é quando ele desce até ao chão (`janela`, em ms, no `BOSS`).
 
 ## Atalhos de teste
 - `index.html?boss=tanque` ou `index.html?boss=agil` — começa logo na luta com o boss, com essa variante e fator 1.

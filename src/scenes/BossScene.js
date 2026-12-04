@@ -130,10 +130,9 @@ export default class BossScene extends Phaser.Scene {
     this.physics.add.collider(this.calan, this.plataformas);
     // As mãos caem para o chão quando o guardião morre.
     this.physics.add.collider(this.boss.maos, this.paredes);
-    // Os feitiços desfazem-se nas paredes, no chão e nas plataformas (não as atravessam).
-    // Nas plataformas usa-se overlap: apanha o feitiço mesmo quando sobe por baixo delas.
+    // Os feitiços desfazem-se nas paredes e no chão, mas atravessam as plataformas:
+    // se as plataformas os parassem, o Calan ficava protegido por baixo delas (era fácil demais).
     this.physics.add.collider(this.feiticos, this.paredes, (f) => this.desfazerFeitico(f));
-    this.physics.add.overlap(this.feiticos, this.plataformas, (f) => this.desfazerFeitico(f));
 
     // Dano no Calan: a caveira a cair a pique, uma mão a esmagar ou um feitiço.
     this.physics.add.overlap(this.calan, this.boss, () => {

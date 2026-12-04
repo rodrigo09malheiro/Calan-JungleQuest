@@ -412,6 +412,30 @@
 - Finalidade: escolher as cores, alterar o código e testar as duas variantes.
 - O que alterei/validei: pedi que se cumprisse o que estava no relatório inicial.
 
+### Sessão 9 (continuação) — boss mais difícil
+**Objetivo:** o boss estava muito fácil (testei-o com o atalho `?boss=`).
+**Atividades realizadas:**
+- Medi a dificuldade antes e depois com um teste automático: o Calan corre de um lado para o outro durante 25 s, sem atacar, e conto os corações perdidos (4 sementes por variante).
+- Mais vida e menos pausa entre ataques (`BOSS` no `config.js`): Tanque com 20 de vida e 1,15 s de pausa (antes 14 e 1,7 s); Ágil com 15 e 0,75 s (antes 10 e 1,1 s). Na fúria, a pausa encolhe para 60% (antes 70%).
+- Mais feitiços e mais rápidos: 3 por ataque, e 4 (Tanque) ou 5 (Ágil) na fúria.
+- O ataque "descer" (a altura de lhe bater) dura menos: 1,1 s no Tanque e 0,8 s no Ágil (antes 1,5 s, valor `janela`). A mão avisa durante 0,35 s antes de esmagar (antes 0,5 s).
+- Pontaria com previsão (`previsao`): as mãos e os feitiços apontam para onde o Calan vai estar se continuar a andar, em vez de para onde está.
+
+**Problemas:**
+- Mesmo com mais feitiços, no Ágil o Calan quase não perdia vida. Contei os feitiços: todos acabavam numa plataforma ou no chão. As plataformas baixas do Ágil cobrem quase a largura da arena e protegiam o Calan por baixo delas.
+
+**Solução:**
+- Os feitiços passaram a atravessar as plataformas (só se desfazem nas paredes e no chão).
+
+**Resultados do teste (corações perdidos em 25 s):**
+- Tanque: média de 1,3 antes e 1,75 depois. Continua a ser o mais lento e resistente, como diz o relatório.
+- Ágil: média de 1,7 antes e 3,25 depois.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: medir a dificuldade, encontrar o problema das plataformas, ajustar os valores e testar.
+- O que alterei/validei: achei o boss demasiado fácil e pedi que ficasse mais difícil.
+
 ---
 
 # Declaração de utilização de IA

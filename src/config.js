@@ -153,11 +153,13 @@ export const BOSS = {
   tanque: {
     nome: 'TANQUE',
     cor: 0xffb070,                  // paleta: osso cor de ferrugem (tinta multiplicada no sprite)
-    vida: 14,                       // golpes para o derrotar (antes do fator)
-    pausa: 1700,                    // ms entre ataques (dividido pelo fator)
-    velTiro: 90,                    // velocidade dos feitiços (multiplicada pelo fator)
-    feiticos: 2,                    // feitiços por ataque com o guardião calmo
-    feiticosFuria: 3,               // feitiços por ataque na fúria
+    vida: 20,                       // golpes para o derrotar (antes do fator)
+    pausa: 1150,                    // ms entre ataques (dividido pelo fator)
+    velTiro: 105,                   // velocidade dos feitiços (multiplicada pelo fator)
+    feiticos: 3,                    // feitiços por ataque com o guardião calmo
+    feiticosFuria: 4,               // feitiços por ataque na fúria
+    janela: 1100,                   // ms que a caveira fica em baixo no ataque "descer" (a altura de lhe bater)
+    previsao: 0.6,                  // s à frente para onde aponta as mãos e os feitiços (0 = onde o Calan está agora)
     // Pesos dos ataques: o Tanque prefere esmagar com as mãos.
     ataques: [{ nome: 'esmagar', peso: 3 }, { nome: 'disparar', peso: 1 }, { nome: 'descer', peso: 1 }],
     // Arena: plataformas mais altas e mais afastadas, para fugir das mãos.
@@ -166,14 +168,16 @@ export const BOSS = {
   agil: {
     nome: 'ÁGIL',
     cor: 0x7fa6ff,                  // paleta: osso azul gelo
-    vida: 10,
-    pausa: 1100,
-    velTiro: 125,
-    feiticos: 2,
-    feiticosFuria: 3,
+    vida: 15,
+    pausa: 750,
+    velTiro: 145,
+    feiticos: 3,
+    feiticosFuria: 5,
+    janela: 800,
+    previsao: 0.5,                  // o Ágil adivinha mais: aponta para onde o Calan vai estar
     // O Ágil prefere lançar rajadas de feitiços.
     ataques: [{ nome: 'esmagar', peso: 1 }, { nome: 'disparar', peso: 3 }, { nome: 'descer', peso: 1 }],
-    // Arena: plataformas mais baixas e mais próximas, para fugir dos feitiços.
+    // Arena: plataformas mais baixas e mais próximas, para mudar de altura depressa e fugir dos feitiços.
     arena: { quantas: [3, 3], linhas: [6, 8], larguras: [4, 5], separacao: 1 },
   },
 };
