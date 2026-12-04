@@ -468,6 +468,12 @@
 **Testes:**
 - Em pausa o Calan não se mexe mesmo com as setas premidas, e volta a andar depois de P; a pausa também funciona no boss.
 - Botão PAUSA testado no modo telemóvel (`?toque=1`), nas salas e no boss.
+
+**Alterações depois de testar:**
+- O ecrã de pausa ganhou dois botões, Continuar e Menu (no PC também P e ESC). Em pausa, o ESC da cena de jogo não funciona (essa cena está parada), por isso é o HUD que trata o ESC e sai para o menu (`sairParaMenu()`).
+- Os botões só fazem alguma coisa com o jogo em pausa, para um toque no joystick, no mesmo sítio, não os carregar sem querer.
+- Em pausa, as mensagens do HUD (ex.: o nome do nível) ficam escondidas, porque apareciam por baixo do texto "Pausa".
+- Testado: Continuar, Menu e ESC no PC, nas salas e no boss; Menu no telemóvel; e que tocar no sítio dos botões durante o jogo não faz nada.
 - Slimes do nível 1 com 2 de vida em Normal e 3 em Difícil; Tanque com 30 de vida em Difícil (20 x 1,5).
 
 ### Uso de IA

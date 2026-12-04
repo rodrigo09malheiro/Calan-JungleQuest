@@ -29,7 +29,7 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 ## Controlos
 - Salas (vista de cima): setas ou WASD para andar, ESPAÇO ou J para atacar.
 - Boss (vista lateral): setas/A-D para andar, CIMA ou W para saltar, ESPAÇO ou J para atacar.
-- P põe o jogo em pausa (e P outra vez continua).
+- P põe o jogo em pausa. No ecrã de pausa: P ou o botão Continuar volta ao jogo; ESC ou o botão Menu sai para o menu.
 - M liga e desliga o som durante o jogo (aparece "Som desligado" no HUD).
 - ESC volta ao menu.
 - No menu: ENTER joga, C abre o "Como jogar" (objetivo e todas as teclas) e O abre as Opções. Também se pode clicar nos botões.
@@ -47,7 +47,7 @@ Num ecrã tátil aparecem comandos por cima do jogo (no PC não aparecem):
 - ATACAR: botão vermelho à direita.
 - SALTAR: botão azul, só na luta com o boss.
 - MENU: canto superior direito; toca duas vezes para sair.
-- PAUSA: por baixo do MENU; um toque pausa, outro continua.
+- PAUSA: por baixo do MENU; abre o ecrã de pausa, com os botões Continuar e Menu.
 - No menu e no fim da partida, toca nos botões (Jogar, Como jogar, Opções). Joga-se com o telemóvel na horizontal.
 - Para testar os comandos no PC: `index.html?toque=1`.
 

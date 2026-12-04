@@ -2,6 +2,7 @@ import { ECRA_LARGURA, ECRA_ALTURA, HUD_ALTURA, VIDA_CALAN, NIVEIS } from '../co
 import Toque from '../sistemas/Toque.js';
 import Sons from '../sistemas/Sons.js';
 import Opcoes from '../sistemas/Opcoes.js';
+import { botao } from '../sistemas/Botao.js';
 
 // HUD: faixa no topo com vida, pontuação, nível, semente e minimapa
 // (na luta com o boss, o minimapa dá lugar à barra de vida do guardião).
@@ -45,13 +46,20 @@ export default class HUDScene extends Phaser.Scene {
     this.txtMudo = this.add.text(380, 46, 'Som desligado (M)', { ...estilo, fontSize: '14px', color: '#8a8aa0' });
 
     // Tecla P: pausa. O HUD é a única cena que continua a correr, por isso é ele que pausa
-    // a cena de jogo (salas ou boss) e mostra o aviso por cima de tudo.
+    // a cena de jogo (salas ou boss) e mostra o ecrã de pausa por cima de tudo,
+    // com dois botões: Continuar e Menu (no PC também P e ESC).
+    const cx = ECRA_LARGURA / 2;
+    const continuar = botao(this, cx - 140, 420, 'Continuar', () => { if (this.emPausa()) this.alternarPausa(); });
+    const menu = botao(this, cx + 140, 420, 'Menu', () => { if (this.emPausa()) this.sairParaMenu(); });
     this.ecraPausa = this.add.container(0, 0, [
       this.add.rectangle(0, HUD_ALTURA, ECRA_LARGURA, ECRA_ALTURA - HUD_ALTURA, 0x000000, 0.6).setOrigin(0),
-      this.add.text(ECRA_LARGURA / 2, 330, 'Pausa', { ...estilo, fontSize: '48px' }).setOrigin(0.5),
-      this.add.text(ECRA_LARGURA / 2, 390, Toque.ativo ? 'Toca em PAUSA para continuar' : 'P para continuar', { ...estilo, color: '#cfd8dc' }).setOrigin(0.5),
+      this.add.text(cx, 330, 'Pausa', { ...estilo, fontSize: '48px' }).setOrigin(0.5),
+      continuar.fundo, continuar.texto, menu.fundo, menu.texto,
+      this.add.text(cx, 490, Toque.ativo ? '' : 'P: continuar    ESC: menu', { ...estilo, fontSize: '18px', color: '#8a8aa0' }).setOrigin(0.5),
     ]).setVisible(false);
     this.input.keyboard.on('keydown-P', () => this.alternarPausa());
+    // (Em pausa, o ESC da cena de jogo não funciona, porque essa cena está parada; trata-o o HUD.)
+    this.input.keyboard.on('keydown-ESC', () => { if (this.emPausa()) this.sairParaMenu(); });
 
     // Telemóvel/tablet: abre os comandos táteis por cima de tudo e fecha-os com o HUD.
     if (Toque.ativo) {
@@ -60,10 +68,26 @@ export default class HUDScene extends Phaser.Scene {
     }
   }
 
+  // Nome da cena de jogo aberta: 'Boss' na luta com o guardião, 'Game' nas salas.
+  cenaDeJogo() {
+    return this.scene.isActive('Boss') || this.scene.isPaused('Boss') ? 'Boss' : 'Game';
+  }
+
+  emPausa() {
+    return this.scene.isPaused(this.cenaDeJogo());
+  }
+
+  // Sai da partida a partir do ecrã de pausa: fecha a cena de jogo e o HUD e abre o menu.
+  sairParaMenu() {
+    this.sound.stopAll();   // o som estava em pausa; o menu começa em silêncio
+    this.scene.stop(this.cenaDeJogo());
+    this.scene.start('Menu');
+  }
+
   // Pausa ou continua a cena de jogo que estiver aberta. scene.pause() pára o update,
   // a física, os temporizadores e as animações dessa cena; o som também fica em pausa.
   alternarPausa() {
-    const jogo = this.scene.isActive('Boss') || this.scene.isPaused('Boss') ? 'Boss' : 'Game';
+    const jogo = this.cenaDeJogo();
     if (this.scene.isPaused(jogo)) {
       this.scene.resume(jogo);
       this.sound.resumeAll();
@@ -95,7 +119,8 @@ export default class HUDScene extends Phaser.Scene {
       this.desenharMinimapa(p);
     }
 
-    this.desenharMensagem(p.mensagem);
+    // Em pausa não mostra mensagens (ficavam por baixo do texto "Pausa").
+    this.desenharMensagem(this.ecraPausa.visible ? null : p.mensagem);
   }
 
   // Mensagem de uma ou duas linhas, numa caixa escura com contorno.
