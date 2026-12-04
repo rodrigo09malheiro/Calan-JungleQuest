@@ -17,6 +17,8 @@ export default class HUDScene extends Phaser.Scene {
     this.txtSemente = this.add.text(560, 50, '', { ...estilo, fontSize: '14px', color: '#8a8aa0' });
 
     this.coracoes = this.add.graphics();
+    this.vidaAnterior = null;      // para saber quando o Calan acabou de perder um coração
+    this.coracaoPerdidoAte = 0;    // até quando o coração perdido fica a branco
 
     // Ícone da espada: escuro enquanto não for encontrada, normal depois de a apanhar.
     this.iconeEspada = this.add.image(572, 24, 'efeitos_calan', 0).setScale(2);
@@ -99,11 +101,21 @@ export default class HUDScene extends Phaser.Scene {
   }
 
   // Corações como quadrados de pixel art: cheios (vermelho) ou vazios (cinzento).
+  // Avisos: o coração que se acabou de perder fica branco um instante,
+  // e quando só resta 1 coração ele pisca, para o jogador ter cuidado.
   desenharCoracoes(vida) {
+    const agora = this.time.now;
+    if (this.vidaAnterior !== null && vida < this.vidaAnterior) this.coracaoPerdidoAte = agora + 400;
+    this.vidaAnterior = vida;
+    const piscaAgora = Math.floor(agora / 250) % 2 === 1;   // alterna a cada 250 ms
+
     const g = this.coracoes.clear();
     for (let i = 0; i < VIDA_CALAN; i++) {
       const x = 380 + i * 28, y = 14;
-      g.fillStyle(i < vida ? 0xe0414f : 0x3a3a48);
+      let cor = i < vida ? 0xe0414f : 0x3a3a48;
+      if (i === vida && agora < this.coracaoPerdidoAte) cor = 0xffffff;   // o que acabou de perder
+      if (vida === 1 && i === 0 && piscaAgora) cor = 0x7a1f28;            // último coração a piscar
+      g.fillStyle(cor);
       // Forma de coração com retângulos (2 bossas em cima, ponta em baixo).
       g.fillRect(x + 2, y, 8, 6).fillRect(x + 12, y, 8, 6);
       g.fillRect(x, y + 4, 22, 8);

@@ -12,20 +12,43 @@ export default class Inimigo extends Phaser.Physics.Arcade.Sprite {
 
     this.tipo = tipo;
     this.vida = Math.ceil(INIMIGOS[tipo].vida * nivel.vidaInimigos);   // mais vida no nível 2
+    this.vidaMax = this.vida;
     this.pontos = INIMIGOS[tipo].pontos;
     this.multVel = nivel.velocidade;
     this.atordoadoAte = 0;   // durante o recuo não se mexe por conta própria
     this.recuando = false;   // true enquanto está a ser empurrado por um golpe
     this.morto = false;
+
+    // Barra de vida por cima da cabeça: um quadradinho por cada ponto de vida.
+    // alturaBarra = distância dos pés à barra; cada subclasse acerta-a ao seu desenho.
+    this.alturaBarra = 20;
+    this.barra = scene.add.graphics();
   }
 
   // Chamado pela cena em cada frame.
   update(time, calan) {
     if (this.morto) return;
     this.setDepth(this.y);
+    this.desenharBarra();
     if (time < this.atordoadoAte) return;
     if (this.recuando) { this.recuando = false; this.setVelocity(0, 0); }   // fim do recuo
     this.pensar(time, calan);
+  }
+
+  // Desenha os quadradinhos da vida (vermelho = vida que tem, escuro = vida perdida).
+  // Só aparece depois do primeiro golpe, para não encher o ecrã de barras.
+  desenharBarra() {
+    const g = this.barra.clear();
+    if (this.vida === this.vidaMax) return;
+    const lado = 3, espaco = 1;
+    const largura = this.vidaMax * (lado + espaco) - espaco;
+    const x = Math.round(this.x - largura / 2), y = Math.round(this.y - this.alturaBarra);
+    g.setDepth(this.y + 1);
+    g.fillStyle(0x000000).fillRect(x - 1, y - 1, largura + 2, lado + 2);   // contorno preto
+    for (let i = 0; i < this.vidaMax; i++) {
+      g.fillStyle(i < this.vida ? 0xe0414f : 0x3a3a48);
+      g.fillRect(x + i * (lado + espaco), y, lado, lado);
+    }
   }
 
   pensar() {}   // comportamento: definido em cada subclasse
@@ -42,8 +65,8 @@ export default class Inimigo extends Phaser.Physics.Arcade.Sprite {
     this.vida -= dano;
     this.scene.sons.tocar('acerto');
 
-    // Fica vermelho um instante e é empurrado para trás.
-    this.setTint(0xff5050);
+    // Fica branco um instante (o vermelho é a cor do dano no Calan) e é empurrado para trás.
+    this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     this.scene.time.delayedCall(120, () => { if (!this.morto) this.clearTint(); });
     const v = new Phaser.Math.Vector2(this.x - origemX, this.y - origemY).normalize().scale(150);
     this.setVelocity(v.x, v.y);
@@ -58,6 +81,7 @@ export default class Inimigo extends Phaser.Physics.Arcade.Sprite {
   morrer() {
     this.morto = true;
     this.body.enable = false;
+    this.barra.destroy();
     this.anims.stop();
     this.scene.events.emit('inimigo-morto', this);
     // Pequena animação de desaparecer.

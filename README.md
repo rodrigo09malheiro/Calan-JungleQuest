@@ -45,6 +45,8 @@ abre `http://<IP do computador>:8000` (o IP vê-se com `ipconfig` no Windows).
 
 ## Vida
 - O Calan tem 6 corações. Ao passar para o nível 2, a vida volta ao máximo.
+- Quando perde um coração, ele fica branco por um instante e o ecrã pisca a vermelho. Com 1 só coração, o último pisca.
+- Depois do primeiro golpe, cada inimigo mostra por cima da cabeça um quadradinho por cada ponto de vida.
 - Cada inimigo derrotado pode deixar um coração (+1 vida), que fica no chão 8 segundos: 12% de probabilidade sem espada e 8% com a espada. Com a vida cheia, vale pontos. Valores em `CORACAO`, no `src/config.js`.
 
 ## Baús

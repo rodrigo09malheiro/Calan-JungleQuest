@@ -356,6 +356,20 @@
 - Finalidade: medir os desenhos, propor os tamanhos novos das hitboxes, alterar o código e testar.
 - O que alterei/validei: fui eu que notei que as hitboxes não encaixavam e pedi a correção.
 
+### Sessão 9 (continuação) — mais feedback ao jogador
+**Atividades realizadas:**
+- Vida dos inimigos (ideia de um colega): depois do primeiro golpe, cada inimigo mostra por cima da cabeça um quadradinho por cada ponto de vida (vermelho = vida que tem, escuro = vida perdida). Está em `desenharBarra()` no `Inimigo.js`; cada inimigo define a altura da barra (`alturaBarra`) conforme o desenho.
+- Golpe com mais peso: quando um golpe acerta, a física pára 60 ms (`pausaImpacto()` na `GameScene`, a técnica chamada "hit-stop").
+- O inimigo atingido pisca a branco em vez de vermelho: o vermelho fica só para o dano no Calan.
+- Dano no Calan: além do tremer da câmara, o ecrã pisca a vermelho. No HUD, o coração que se perde fica branco por um instante e, com 1 só coração, o último pisca (`desenharCoracoes` no `HUDScene.js`).
+- Mantive o código simples, para o conseguir explicar na defesa: são só formas e cores desenhadas com `Graphics`, sem imagens novas.
+- Testei: as barras aparecem e descem com os golpes, a física pára e volta, e os corações mudam de cor.
+
+### Uso de IA
+- Ferramenta: Claude (Anthropic), através do Claude Code.
+- Finalidade: sugerir formas de dar mais feedback ao jogador, implementar as escolhidas e testar.
+- O que alterei/validei: a barra de vida dos inimigos foi ideia de um colega; escolhi as ideias a usar e pedi que o código ficasse simples.
+
 ---
 
 # Declaração de utilização de IA

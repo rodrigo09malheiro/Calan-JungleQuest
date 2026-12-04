@@ -8,6 +8,7 @@ export default class Olho extends Inimigo {
     // Corpo = o globo do olho inteiro (16x16 no frame de 34x34); as chamas por cima ficam de fora.
     this.body.setSize(16, 16);
     this.body.setOffset(9, 15);
+    this.alturaBarra = 32;   // acima das chamas
     this.proximoTiro = scene.time.now + Phaser.Math.Between(1200, 2200);
     this.aCarregar = false;
     this.anims.play('olho-parado');

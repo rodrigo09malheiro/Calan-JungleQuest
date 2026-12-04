@@ -270,11 +270,20 @@ export default class GameScene extends Phaser.Scene {
         if (alvo && this.inimigos.contains(alvo) && !atingidos.has(alvo)) {
           atingidos.add(alvo);
           alvo.levarDano(arma.dano, calan.x, calan.y - 8);
+          this.pausaImpacto();
         }
       }
     };
     verificar();
     this.time.delayedCall(100, verificar);   // segunda verificação a meio do golpe
+  }
+
+  // Pausa de impacto ("hit-stop"): a física pára 60 ms quando um golpe acerta.
+  // É muito curto, mas dá peso ao golpe: sente-se que bateu em alguma coisa.
+  pausaImpacto() {
+    this.physics.pause();
+    // Se entretanto a partida acabou (fimDeJogo também pára a física), não a volta a ligar.
+    this.time.delayedCall(60, () => { if (!this.aMudar) this.physics.resume(); });
   }
 
   // Chamado pelo evento 'olho-dispara': cria uma bola de fogo apontada ao Calan.
@@ -317,6 +326,7 @@ export default class GameScene extends Phaser.Scene {
     this.danoNestaSala += 1;
     this.sons.tocar('dano');
     this.cameras.main.shake(120, 0.004);
+    this.cameras.main.flash(120, 200, 30, 40);   // ecrã vermelho por um instante
     this.calan.levarDano(agora, ox, oy);
     if (this.partida.vida <= 0) this.fimDeJogo(false);
   }

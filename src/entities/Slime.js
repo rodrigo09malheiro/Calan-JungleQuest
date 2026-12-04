@@ -9,6 +9,7 @@ export default class Slime extends Inimigo {
     // 18x12 na parte de baixo, deixando de fora só a ponta arredondada de cima.
     this.body.setSize(18, 12);
     this.body.setOffset(7, 12);
+    this.alturaBarra = 20;   // o desenho tem 16 px de altura
     this.proximoSalto = scene.time.now + Phaser.Math.Between(400, 1200);
     this.anims.play('slime-parado');
   }
