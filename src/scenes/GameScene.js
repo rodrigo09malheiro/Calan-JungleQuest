@@ -52,7 +52,8 @@ export default class GameScene extends Phaser.Scene {
     this.calan = new Calan(this, pos.x, pos.y);
 
     this.criarInimigos();
-    this.criarObjetos();
+    // Baú e escada: numa sala já limpa aparecem logo (numa sala nova só quando ela fica limpa).
+    if (this.sala.limpa) this.mostrarRecompensas(false);
     this.criarColisoes();
 
     this.events.on('calan-ataca', this.golpe, this);
@@ -72,14 +73,8 @@ export default class GameScene extends Phaser.Scene {
     cam.centerOn((SALA_LARGURA * TILE) / 2, (SALA_ALTURA * TILE) / 2);
     cam.fadeIn(150);
 
-    // O HUD é uma cena à parte, por cima desta, sem zoom.
+    // O HUD é uma cena à parte, por cima desta, sem zoom. Também trata das teclas P, M e ESC.
     if (!this.scene.isActive('HUD')) this.scene.launch('HUD');
-
-    // ESC volta ao menu.
-    this.input.keyboard.once('keydown-ESC', () => {
-      this.scene.stop('HUD');
-      this.scene.start('Menu');
-    });
   }
 
   // ---------- Sala ----------
@@ -192,12 +187,7 @@ export default class GameScene extends Phaser.Scene {
     }
   }
 
-  // Baú (sala do tesouro ou baú extra) e escada (sala de saída): só aparecem com a sala limpa.
-  criarObjetos() {
-    if (this.sala.limpa) this.mostrarRecompensas(false);
-  }
-
-  // Mostra o baú e/ou a escada. comEfeito = true quando a sala acaba de ser limpa
+  // Mostra o baú (sala do tesouro ou baú extra) e/ou a escada (sala de saída). comEfeito = true quando a sala acaba de ser limpa
   // (aparecem com um fade); false quando o Calan volta a uma sala já limpa.
   mostrarRecompensas(comEfeito) {
     const temBau = this.sala.tipo === 'tesouro' || this.sala.bauExtra;
@@ -328,7 +318,7 @@ export default class GameScene extends Phaser.Scene {
     this.sons.tocar('dano');
     this.cameras.main.shake(120, 0.004);
     this.calan.levarDano(agora, ox, oy);
-    if (this.partida.vida <= 0) this.fimDeJogo(false);
+    if (this.partida.vida <= 0) this.fimDeJogo();
   }
 
   // Chamado pelo evento 'inimigo-morto' (Inimigo.morrer()): pontos, métricas e,
@@ -509,13 +499,14 @@ export default class GameScene extends Phaser.Scene {
     });
   }
 
-  // Fim da partida: pára a física, fecha o HUD e abre o ecrã de resultados.
-  fimDeJogo(vitoria) {
+  // O Calan ficou sem vida: pára a física e, passado um instante, fecha o HUD e abre
+  // o ecrã de resultados. (A vitória só acontece na BossScene.)
+  fimDeJogo() {
     this.aMudar = true;
     this.physics.pause();
-    this.time.delayedCall(vitoria ? 0 : 600, () => {
+    this.time.delayedCall(600, () => {
       this.scene.stop('HUD');
-      this.scene.start('GameOver', { vitoria });
+      this.scene.start('GameOver', { vitoria: false });
     });
   }
 

@@ -43,6 +43,7 @@ export default class Calan extends Phaser.Physics.Arcade.Sprite {
     Toque.limparPedidos();
   }
 
+  // Chamado pela GameScene em cada frame: lê o teclado (ou o joystick), anda, ataca e escolhe a animação.
   update(time) {
     this.setDepth(this.y);   // quem está mais abaixo no ecrã é desenhado à frente
 
@@ -128,6 +129,7 @@ export default class Calan extends Phaser.Physics.Arcade.Sprite {
     return { x: this.x - 6, y: this.y - 22, largura: 12, altura: 22 };
   }
 
+  // false durante a invulnerabilidade depois de um golpe.
   podeLevarDano(time) {
     return time >= this.invulneravelAte;
   }

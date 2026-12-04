@@ -18,8 +18,7 @@ export default class Partida {
     this.temEspada = false;     // passa a true ao abrir o baú do nível 1
     // Aleatoriedade durante o jogo (ex.: corações deixados pelos inimigos), também com a semente.
     this.rngJogo = new Aleatorio(semente * 17 + 3);
-    this.nivel = 0;
-    this.iniciarNivel(0);
+    this.iniciarNivel(0);       // gera o mapa do nível 1
   }
 
   // Começa uma partida nova e abre a cena certa. Usado pelo Menu e pelo Game Over.

@@ -58,8 +58,9 @@ export default class HUDScene extends Phaser.Scene {
       this.add.text(cx, 490, Toque.ativo ? '' : 'P: continuar    ESC: menu', { ...estilo, fontSize: '18px', color: '#8a8aa0' }).setOrigin(0.5),
     ]).setVisible(false);
     this.input.keyboard.on('keydown-P', () => this.alternarPausa());
-    // (Em pausa, o ESC da cena de jogo não funciona, porque essa cena está parada; trata-o o HUD.)
-    this.input.keyboard.on('keydown-ESC', () => { if (this.emPausa()) this.sairParaMenu(); });
+    // ESC volta ao menu, com ou sem pausa (o HUD está aberto nas salas e no boss, por isso
+    // trata ele desta tecla em vez de cada cena de jogo).
+    this.input.keyboard.on('keydown-ESC', () => this.sairParaMenu());
 
     // Telemóvel/tablet: abre os comandos táteis por cima de tudo e fecha-os com o HUD.
     if (Toque.ativo) {
@@ -73,13 +74,15 @@ export default class HUDScene extends Phaser.Scene {
     return this.scene.isActive('Boss') || this.scene.isPaused('Boss') ? 'Boss' : 'Game';
   }
 
+  // true se a cena de jogo estiver em pausa (os botões da pausa só funcionam nesse caso).
   emPausa() {
     return this.scene.isPaused(this.cenaDeJogo());
   }
 
-  // Sai da partida a partir do ecrã de pausa: fecha a cena de jogo e o HUD e abre o menu.
+  // Sai da partida (ESC, botão Menu da pausa ou botão MENU tátil): fecha a cena de jogo
+  // e abre o menu (o scene.start do HUD fecha também o HUD, e este fecha os comandos táteis).
   sairParaMenu() {
-    this.sound.stopAll();   // o som estava em pausa; o menu começa em silêncio
+    this.sound.stopAll();   // pára a música e os efeitos (mesmo que estejam em pausa)
     this.scene.stop(this.cenaDeJogo());
     this.scene.start('Menu');
   }
@@ -99,6 +102,7 @@ export default class HUDScene extends Phaser.Scene {
     }
   }
 
+  // Em cada frame: lê a Partida e atualiza textos, corações, minimapa ou barra do boss.
   update() {
     const p = this.registry.get('partida');
     if (!p) return;

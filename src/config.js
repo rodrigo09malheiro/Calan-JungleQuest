@@ -26,8 +26,8 @@ export const VIDA_CALAN = 6;       // vida máxima (corações)
 //  dano: vida que tira por golpe     alcance: distância do centro da zona de dano ao meio do Calan
 //  tamanho: lado da zona de dano (quadrado)
 export const ARMAS = {
-  maos:   { nome: 'mãos',   dano: 1, alcance: 8,  tamanho: 14 },
-  espada: { nome: 'espada', dano: 2, alcance: 15, tamanho: 24 },
+  maos:   { dano: 1, alcance: 8,  tamanho: 14 },
+  espada: { dano: 2, alcance: 15, tamanho: 24 },
 };
 
 // Portas: tiles da parede que abrem quando existe uma sala vizinha nesse lado.
@@ -73,10 +73,10 @@ export const NIVEIS = [
     vidaInimigos: 1,                // multiplicador da vida dos inimigos
     // Cenário: frames de assets/cenario/tiles.png (ver TILES abaixo).
     // Paredes de árvores e portões de tábuas.
-    // lados: cada parede tem o seu tile, com a relva desenhada do lado do chão
+    // lados: cada parede tem o seu tile (frame), com a relva desenhada do lado do chão
     //   (cima, baixo, esq e dir = as quatro paredes; canto = os quatro cantos).
     cenario: {
-      chao: 'relva', muro: 'muro_terra', porta: 'porta_madeira',
+      chao: 'relva', porta: 'porta_madeira',
       lados: { cima: 20, baixo: 18, esq: 16, dir: 17, canto: 19 },
       rochas: [48, 49], plantas: 0.07,
     },
@@ -91,7 +91,8 @@ export const NIVEIS = [
     obstaculos: [4, 8],
     velocidade: 1.2,
     vidaInimigos: 1.5,              // slime 2 -> 3, olho 3 -> 5 (arredonda para cima)
-    // Paredes de tijolo azul-acinzentado e portões pesados, com cintas de ferro.
+    // Paredes de tijolo azul-acinzentado (muro: uma variação ao acaso em cada tile)
+    // e portões pesados, com cintas de ferro.
     cenario: { chao: 'tijolo', muro: 'muro_pedra', porta: 'porta_pesada', rochas: [50, 51], plantas: 0.02 },
   },
 ];
@@ -129,7 +130,6 @@ export const CORACAO = {
 export const TILES = {
   relva:      { inicio: 0, n: 8 },
   tijolo:     { inicio: 8, n: 8 },
-  muro_terra: { inicio: 16, n: 5 },   // copas de árvores vistas de cima (um tile por lado, ver lados)
   muro_pedra: { inicio: 32, n: 8 },   // tijolo azul-acinzentado visto de cima
   porta_madeira: { inicio: 57, n: 1 },  // portão do nível 1
   porta_pesada:  { inicio: 58, n: 1 },  // portão do nível 2
@@ -182,7 +182,7 @@ export const BOSS = {
     feiticos: 3,
     feiticosFuria: 5,
     janela: 800,
-    previsao: 0.5,                  // o Ágil adivinha mais: aponta para onde o Calan vai estar
+    previsao: 0.5,                  // os feitiços dele são mais rápidos, por isso precisa de prever menos
     // O Ágil prefere lançar rajadas de feitiços.
     ataques: [{ nome: 'esmagar', peso: 1 }, { nome: 'disparar', peso: 3 }, { nome: 'descer', peso: 1 }],
     // Arena: plataformas mais baixas e mais próximas, para mudar de altura depressa e fugir dos feitiços.

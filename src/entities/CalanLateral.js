@@ -41,6 +41,7 @@ export default class CalanLateral extends Phaser.Physics.Arcade.Sprite {
     Toque.limparPedidos();
   }
 
+  // Chamado pela BossScene em cada frame: ataque, movimento para os lados e salto.
   update(time) {
     const t = this.teclas;
     const apoiado = this.body.blocked.down || this.body.touching.down;
@@ -111,6 +112,7 @@ export default class CalanLateral extends Phaser.Physics.Arcade.Sprite {
     this.fimAtaque = this.scene.time.delayedCall(DURACAO_ATAQUE, () => { this.aAtacar = false; });
   }
 
+  // false durante a invulnerabilidade depois de um golpe.
   podeLevarDano(time) {
     return time >= this.invulneravelAte;
   }

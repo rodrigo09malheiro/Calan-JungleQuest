@@ -20,6 +20,8 @@ export default class GeradorNivel {
     this.cfg = nivelCfg;
   }
 
+  // Gera o nível completo: mapa, tipos de sala e conteúdo de cada sala.
+  // Devolve { salas, inicio } (inicio = id da sala de entrada).
   gerar() {
     // Repete até o mapa passar a verificação (na prática passa sempre à primeira,
     // mas a verificação garante que nunca se entrega um mapa impossível).
@@ -35,6 +37,7 @@ export default class GeradorNivel {
   }
 
   // ---------- 1) Mapa ----------
+  // Devolve a lista de salas, ligadas pelas portas (vizinhos).
   gerarMapa() {
     const salas = [];
     const porPosicao = new Map();   // "gx,gy" -> sala
@@ -103,6 +106,7 @@ export default class GeradorNivel {
     return visto.size === salas.length;
   }
 
+  // Escolhe a entrada, a saída, a sala do tesouro e os baús extra.
   escolherTipos(salas) {
     salas[0].tipo = 'inicio';
     // Saída: a sala mais distante da entrada (o caminho mais longo possível).

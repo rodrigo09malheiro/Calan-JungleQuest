@@ -11,7 +11,6 @@ export default class Inimigo extends Phaser.Physics.Arcade.Sprite {
     scene.physics.add.existing(this);
     this.setOrigin(0.5, 1);   // origem nos pés, como o Calan
 
-    this.tipo = tipo;
     // Vida base x nível (mais vida no nível 2) x dificuldade escolhida nas Opções.
     this.vida = Math.ceil(INIMIGOS[tipo].vida * nivel.vidaInimigos * Opcoes.dificuldade().vida);
     this.vidaMax = this.vida;
@@ -67,7 +66,7 @@ export default class Inimigo extends Phaser.Physics.Arcade.Sprite {
     this.vida -= dano;
     this.scene.sons.tocar('acerto');
 
-    // Fica branco um instante (o vermelho é a cor do dano no Calan) e é empurrado para trás.
+    // Pisca a branco um instante (mostra que o golpe acertou) e é empurrado para trás.
     this.setTint(0xffffff).setTintMode(Phaser.TintModes.FILL);
     this.scene.time.delayedCall(120, () => { if (!this.morto) this.clearTint(); });
     const v = new Phaser.Math.Vector2(this.x - origemX, this.y - origemY).normalize().scale(150);

@@ -74,6 +74,7 @@ export default class ToqueScene extends Phaser.Scene {
     return this.scene.isActive('Boss') || this.scene.isPaused('Boss');
   }
 
+  // Um dedo tocou no ecrã: MENU, PAUSA, um botão redondo ou o joystick.
   premir(pointer) {
     const { x, y } = pointer;
 
@@ -110,6 +111,7 @@ export default class ToqueScene extends Phaser.Scene {
     }
   }
 
+  // O dedo do joystick mexeu-se: move o manípulo e calcula a direção (Toque.x e Toque.y).
   mover(pointer) {
     if (pointer.id !== this.dedoJoystick) return;
     const dx = pointer.x - this.baseJoy.x;
@@ -125,6 +127,7 @@ export default class ToqueScene extends Phaser.Scene {
     Toque.y = forca * Math.sin(ang);
   }
 
+  // Um dedo saiu do ecrã: solta o joystick ou o botão que ele estava a premir.
   largar(pointer) {
     if (pointer.id === this.dedoJoystick) {
       this.dedoJoystick = null;
@@ -141,12 +144,9 @@ export default class ToqueScene extends Phaser.Scene {
     }
   }
 
-  // Igual ao ESC: fecha a cena de jogo e o HUD (que fecha esta cena) e volta ao menu.
+  // Igual ao ESC: quem sai para o menu é o HUD (também funciona com o jogo em pausa).
   sairParaMenu() {
-    const jogo = this.scene.isActive('Boss') ? 'Boss' : 'Game';
-    this.scene.stop(jogo);
-    this.scene.stop('HUD');
-    this.scene.start('Menu');
+    this.scene.get('HUD').sairParaMenu();
   }
 
   // Aspeto dos comandos: mais opacos enquanto premidos.

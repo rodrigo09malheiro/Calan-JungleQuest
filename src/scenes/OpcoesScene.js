@@ -100,6 +100,7 @@ export default class OpcoesScene extends Phaser.Scene {
     });
   }
 
+  // Volta ao menu (a música de teste pára).
   voltar() {
     this.sons.pararMusica();
     this.scene.start('Menu');

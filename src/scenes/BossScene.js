@@ -67,11 +67,6 @@ export default class BossScene extends Phaser.Scene {
       ate: Date.now() + 3200,
     };
     this.boss.entrar();
-
-    this.input.keyboard.once('keydown-ESC', () => {
-      this.scene.stop('HUD');
-      this.scene.start('Menu');
-    });
   }
 
   // ---------- Arena ----------
@@ -125,6 +120,7 @@ export default class BossScene extends Phaser.Scene {
     }
   }
 
+  // Colisões (paredes, plataformas) e sobreposições que magoam o Calan.
   criarColisoes() {
     this.physics.add.collider(this.calan, this.paredes);
     this.physics.add.collider(this.calan, this.plataformas);
@@ -208,7 +204,7 @@ export default class BossScene extends Phaser.Scene {
     f.setVelocity(f.body.velocity.x * POTENCIA, f.body.velocity.y * POTENCIA);
   }
 
-  // Feitiço que bate numa parede ou plataforma: desaparece depressa.
+  // Feitiço que bate numa parede ou no chão: desaparece depressa.
   desfazerFeitico(f) {
     if (!f.active || f.aDesfazer) return;
     f.aDesfazer = true;
@@ -237,6 +233,7 @@ export default class BossScene extends Phaser.Scene {
     return true;
   }
 
+  // Chamado pelo evento 'boss-furia' (o guardião ficou abaixo de metade da vida).
   furia() {
     this.partida.mensagem = { linhas: ['O guardião enfurece-se!'], ate: Date.now() + 1500 };
     this.cameras.main.shake(250, 0.006);
@@ -265,6 +262,7 @@ export default class BossScene extends Phaser.Scene {
     });
   }
 
+  // Texto pequeno que sobe e desaparece (pontos por golpe, guardião derrotado).
   textoFlutuante(x, y, texto, cor) {
     const t = this.add.text(x, y, texto, { fontFamily: 'monospace', fontSize: '8px', color: cor, stroke: '#000', strokeThickness: 2 })
       .setOrigin(0.5).setDepth(5000).setResolution(SCALE);

@@ -12,11 +12,13 @@ const asset = (ficheiro) => `assets/${ficheiro}?v=${ARRANQUE}`;
 export default class BootScene extends Phaser.Scene {
   constructor() { super('Boot'); }
 
+  // preload(): o Phaser carrega estes ficheiros todos antes de chamar create().
   preload() {
     this.mostrarProgresso();
     // Folha do Calan: grelha 4x5 de células 48x48 (frames 0 a 18, linha a linha).
     this.load.spritesheet('calan', asset('calan.png'), { frameWidth: FRAME_CALAN, frameHeight: ALTURA_CALAN });
-    // Efeitos: 0 espada (usada no baú e no HUD), 1 a 3 arcos antigos (já não usados).
+    // Efeitos: o frame 0 é a espada (sai do baú e é o ícone do HUD). Os outros frames da folha
+    // são arcos de golpe de uma versão antiga: o golpe agora vem desenhado nos frames do Calan.
     this.load.spritesheet('efeitos_calan', asset('efeitos_calan.png'), { frameWidth: 32, frameHeight: 32 });
     // Slime: 0 redondo, 1 achatado, 2 muito achatado, 3 esticado (salto).
     this.load.spritesheet('slime', asset('slime.png'), { frameWidth: 30, frameHeight: 24 });
@@ -53,6 +55,7 @@ export default class BootScene extends Phaser.Scene {
     });
   }
 
+  // Tudo carregado: aplica as opções de som, cria as animações e texturas e abre o menu.
   create() {
     new Sons(this).aplicarOpcoes();   // som ligado/desligado como ficou da última vez
     this.criarAnimacoes();
@@ -60,6 +63,7 @@ export default class BootScene extends Phaser.Scene {
     this.scene.start('Menu');
   }
 
+  // Animações a partir dos frames das folhas (ficam disponíveis em todas as cenas).
   criarAnimacoes() {
     // Calan. Mapa dos frames (começam em 0):
     //   parado: 0 frente, 1 lado, 2 costas
@@ -90,10 +94,10 @@ export default class BootScene extends Phaser.Scene {
     this.anims.create({ key: 'slime-salto', frames: this.anims.generateFrameNumbers('slime', { frames: [2, 3, 3, 0] }), frameRate: 10, repeat: 0 });
 
     // Olho: as chamas tremem.
+    this.anims.create({ key: 'olho-parado', frames: this.anims.generateFrameNumbers('olho', { frames: [0, 1] }), frameRate: 5, repeat: -1 });
+
     // Boss: sequência do impacto quando um feitiço acerta no Calan (frames 8, 9 e 10).
     this.anims.create({ key: 'feitico-impacto', frames: this.anims.generateFrameNumbers('boss', { frames: [8, 9, 10] }), frameRate: 12, repeat: 0 });
-
-    this.anims.create({ key: 'olho-parado', frames: this.anims.generateFrameNumbers('olho', { frames: [0, 1] }), frameRate: 5, repeat: -1 });
   }
 
   // Pequenas texturas desenhadas por código (bola de fogo, coração, baú).

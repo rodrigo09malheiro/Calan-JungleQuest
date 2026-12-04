@@ -31,7 +31,7 @@ Com o servidor do Python, se mudares o código e o jogo continuar igual, recarre
 - Boss (vista lateral): setas/A-D para andar, CIMA ou W para saltar, ESPAÇO ou J para atacar.
 - P põe o jogo em pausa. No ecrã de pausa: P ou o botão Continuar volta ao jogo; ESC ou o botão Menu sai para o menu.
 - M liga e desliga o som durante o jogo (aparece "Som desligado" no HUD).
-- ESC volta ao menu.
+- ESC volta ao menu (nas salas, no boss e no ecrã de pausa). As teclas P, M e ESC são tratadas pelo HUD, que está aberto durante toda a partida.
 - No menu: ENTER joga, C abre o "Como jogar" (objetivo e todas as teclas) e O abre as Opções. Também se pode clicar nos botões.
 
 ### Opções

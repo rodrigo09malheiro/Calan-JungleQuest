@@ -101,7 +101,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
 
   // ---------- Apresentação ----------
   // A caveira desce do teto até à altura de voo, a arena treme e o combate começa.
-  entrar(aoAcabar) {
+  entrar() {
     this.y = -40;
     this.scene.tweens.add({
       targets: this, y: ALTURA_VOO, duration: 1600, ease: 'Sine.easeOut',
@@ -111,7 +111,6 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
         this.scene.time.delayedCall(900, () => {
           this.ativo = true;
           this.proximoAtaque = this.scene.time.now + 600;
-          if (aoAcabar) aoAcabar();
         });
       },
     });
@@ -170,6 +169,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     umaMao(0);
   }
 
+  // Esmagar com uma mão; no fim chama depois() (a mão seguinte, ou o fim do ataque).
   esmagarCom(mao, calan, depois) {
     const s = this.scene;
     mao.livre = true;
@@ -219,7 +219,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     this.estado = 'disparar';
     const s = this.scene;
     const maos = this.maos;
-    for (const mao of maos) mao.setFrame(F.maoFeitico).setAngle(0);
+    for (const mao of maos) mao.setFrame(F.maoFeitico).setAngle(0);   // mãos a preparar o feitiço
 
     s.time.delayedCall(600, () => {
       if (this.morto) return;
@@ -270,6 +270,8 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
   }
 
   // ---------- Dano e morte ----------
+  // Leva dano do golpe do Calan. Devolve false se o golpe não contou (antes da apresentação
+  // acabar, já morto, ou nos 250 ms a seguir ao último golpe).
   levarDano(dano) {
     const agora = this.scene.time.now;
     if (!this.ativo || this.morto || agora < this.invulneravelAte) return false;
@@ -292,6 +294,7 @@ export default class Boss extends Phaser.Physics.Arcade.Sprite {
     return true;
   }
 
+  // Fim da luta: as mãos caem, a caveira treme e desfaz-se numa explosão.
   morrer() {
     this.morto = true;
     this.ativo = false;
